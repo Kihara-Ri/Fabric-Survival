@@ -29,3 +29,14 @@ mOgUt4GM Mod Menu|浏览模组与打开配置
 GcWjdA9I MaLiLib|投影和生电工具前置
 9s6osm5g Cloth Config|模组配置界面支持
 GaJJVZl4 AutoFish|自动钓鱼
+4I1XuqiY Entity Model Features|自定义生物模型与动作支持
+BVzZfTc1 Entity Texture Features|自定义生物纹理支持
+MPCX6s5C Not Enough Animations|丰富第三人称玩家动作
+WhbRG4iK Falling Leaves|树叶随风飘落
+rcTfTZr3 Presence Footsteps|按地面材质变化的脚步声
+fM515JnW AmbientSounds|森林、洞穴等环境音效
+kYuIpRLv Wavey Capes|披风随移动自然摆动
+rI0hvYcd Visuality|水晶闪光和生物粒子细节
+gPCdW0Wr Make Bubbles Pop|气泡上浮与破裂效果
+OsZiaDHq CreativeCore|环境音效模组前置
+50dA9Sha Fresh Animations|生物动作与表情资源包，默认启用

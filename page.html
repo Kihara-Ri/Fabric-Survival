@@ -26,18 +26,18 @@ footer{flex-wrap:wrap;font-size:14px;padding:24px 0 44px}#status{display:block;m
 <header><nav class="wrap"><b><i></i>Fabric Survival</b><div><a href="#install">安装</a><a href="#mods">模组</a><a href="#share">分享</a></div></nav>
 <div class="hero"><canvas width="480" height="160" aria-hidden="true"></canvas><div class="wrap intro">
 <h1>Fabric Survival</h1>
-<p>Minecraft Java 版 @minecraft@　·　@count@ 个模组（含前置）</p>
-<p>看地图、搭投影、做生电，保留原版生存玩法。</p>
+<p>Minecraft Java 版 @minecraft@　·　@jars@ 模组 + @packs@ 资源包</p>
+<p>生物动作、自然音效、地图与建筑投影。</p>
 <div class="actions"><a class="download" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest/download/Fabric-Survival.mrpack">↓ 下载整合包</a><a href="#install">如何安装？</a></div>
 <small>.mrpack　@size@ KB　·　首次安装需要联网下载模组</small></div></div></header>
 <main class="wrap"><section id="install"><h2>安装到新实例</h2>
 <div class="guide"><div><h3>Windows · PCL2</h3>把下载的 .mrpack 文件直接拖进新版 PCL2 窗口，无需解压。确认安装后，等待下载完成再启动。</div>
 <div><h3>macOS / Windows / Linux</h3>打开 <a href="https://prismlauncher.org/download/">Prism Launcher</a>，选择「添加实例 → 导入」，选中整合包。也可以用 <a href="https://modrinth.com/app">Modrinth App</a> 导入。</div></div>
-<p class="note">使用 Java 25 和 Fabric Loader @fabric-loader@。请先备份旧存档，再用副本测试。多人游戏请遵守服务器对自动放置、破基岩等功能的规定。</p></section>
-<section id="mods"><div class="row"><h2>模组清单</h2><input type="search" placeholder="搜索名称或功能" aria-label="搜索模组名称或功能"></div>
-<small id="status" role="status">共 @count@ 个，点击名称查看对应版本</small><ul tabindex="0" aria-label="可滚动的模组清单">@mods@</ul></section>
+<p class="note">Fresh Animations 默认启用。若导入后未生效，请在「选项 → 资源包」中启用。<br>使用 Java 25 和 Fabric Loader @fabric-loader@。请先备份旧存档，再用副本测试。多人游戏请遵守服务器对自动放置、破基岩等功能的规定。</p></section>
+<section id="mods"><div class="row"><h2>模组与资源包</h2><input type="search" placeholder="搜索名称或功能" aria-label="搜索模组名称或功能"></div>
+<small id="status" role="status">共 @count@ 个，点击名称查看对应版本</small><ul tabindex="0" aria-label="可滚动的模组与资源包">@mods@</ul></section>
 <section id="share"><a href="share.png"><img src="share.png" alt="打开分享页二维码原图"></a><div><h2>和朋友一起玩</h2><p>扫码打开此页，或把固定链接发给朋友。</p><button>复制分享链接</button></div></section>
-<section><h2>版本记录</h2><p>当前版本 @version@　<a href="https://github.com/Kihara-Ri/Fabric-Survival/releases">更新日志与历史下载</a></p></section>
+<section><h2>版本说明</h2><p>当前版本 @version@　<a href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">查看本次更新</a></p></section>
 </main><footer class="wrap"><span>玩家自制整合包，与 Mojang 和 Microsoft 无隶属关系。</span><a href="https://github.com/Kihara-Ri/Fabric-Survival">GitHub 项目</a></footer>
 <script src="forest.js"></script><script>
 const list=document.querySelector('ul'), field=document.querySelector('input'), btn=document.querySelector('button')
