@@ -1,5 +1,5 @@
 gvQqBUqZ Lithium|优化生物 AI 和游戏逻辑
-NcUtCpym Xaero’s World Map|全屏查看探索过的区域
+NcUtCpym Xaero’s World Map|世界地图，查看已探索的区域
 G4udXdNu Bedrock Miner|辅助破除基岩
 eUw8l2Vi ModMenu Badges Lib|模组菜单徽章支持
 AANobbMI Sodium|优化区块渲染
