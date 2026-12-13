@@ -1,26 +1,23 @@
 // Original pixel diagrams. Both halves use the same landscape and viewpoint.
 const landscape=document.querySelector('.hero canvas')
-// Original 18-unit lettering. Draw the bevel underneath each complete face.
-{
- const pen=document.querySelector('h1 canvas').getContext('2d')
- const letters=[
-  // 原
-  [[2,0,16,2],[2,2,2,11],[1,12,2,4],[0,15,2,3],[10,2,3,2],[6,4,11,2],[6,6,2,6],[15,6,2,6],[8,7,7,2],[8,10,7,2],[10,12,3,6],[8,16,2,2],[6,13,2,3],[4,15,2,2],[14,13,2,3],[16,15,2,2]],
-  // 版
-  [[1,1,2,12],[0,13,2,5],[5,0,2,5],[3,4,5,2],[3,9,4,2],[5,11,2,7],[9,1,2,12],[11,1,4,2],[15,0,3,2],[8,13,2,5],[11,5,7,2],[15,7,2,3],[11,8,2,3],[12,10,4,3],[13,13,2,2],[11,15,2,2],[10,16,2,2],[15,15,2,2],[16,16,2,2]],
-  // 生
-  [[8,0,3,17],[3,1,3,4],[2,4,15,2],[1,6,3,2],[0,8,2,2],[3,10,13,2],[0,16,18,2]],
-  // 存
-  [[6,0,3,4],[0,2,18,2],[5,4,3,2],[4,6,3,2],[2,8,3,2],[0,10,3,2],[3,9,2,9],[9,6,8,2],[14,8,2,1],[12,9,3,1],[11,10,3,8],[7,11,11,2],[9,16,2,2]],
-  // +
-  [[6,2,4,14],[1,7,14,4]]
- ]
- letters.forEach((strokes,i)=>{
-  for(const [offset,color] of [[2,'#533536'],[1,'#b1713d'],[0,i===4?'#ffcf58':'#fff3cc']]){
-   pen.fillStyle=color
-   for(const [x,y,w,h] of strokes)pen.fillRect(i*20+x,y+offset,w,h)
-  }
- })
+const glyphs={
+ V:[17,17,17,17,17,10,4],a:[0,0,14,1,15,17,15],n:[0,0,30,17,17,17,17],
+ r:[0,0,22,25,16,16,16],i:[2,0,2,2,2,2,2],
+ s:[0,0,15,16,14,1,30],u:[0,0,17,17,17,17,15],v:[0,0,17,17,17,10,4],
+ l:[4,4,4,4,4,4,3],' ':[]
+}
+const title=document.querySelector('h1 canvas')
+const pen=title.getContext('2d')
+let cursor=0
+for(const letter of 'Vanilla survival'){
+ const advance=({i:2,l:3,' ':3})[letter]||5
+ for(const [offset,color] of [[2,'#553738'],[1,'#af7443'],[0,'#fff3cc']]){
+  pen.fillStyle=color
+  glyphs[letter].forEach((bits,y)=>{
+   for(let x=0;x<advance;x++)if(bits & (1<<(advance-x-1)))pen.fillRect(cursor+x,y+offset,1,1)
+  })
+ }
+ cursor+=advance+1
 }
 for(const canvas of document.querySelectorAll('.pack canvas')){
  const g=canvas.getContext('2d')

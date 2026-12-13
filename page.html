@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>原版生存+ · Minecraft @minecraft@ Fabric 整合包 | Kihara-Ri 的生存工坊</title>
+<title>Vanilla survival · Minecraft @minecraft@ Fabric 整合包 | kihara 生存工坊</title>
 <meta name="description" content="@jars@ 个模组和 @packs@ 个资源包，含地图、建筑投影、红显和生物动画。下载 Fabric Survival，和朋友一起玩 Minecraft Java @minecraft@。">
-<meta property="og:title" content="原版生存+ · Kihara-Ri 的 Minecraft @minecraft@ 整合包">
+<meta property="og:title" content="Vanilla survival · kihara 生存工坊 · Minecraft @minecraft@ 整合包">
 <meta property="og:description" content="@jars@ 个模组，@packs@ 个默认启用的资源包。查看材质对比、下载和安装指南。">
-<meta property="og:image" content="https://kihara-ri.github.io/Fabric-Survival/share-cover.png?v=2">
+<meta property="og:image" content="https://kihara-ri.github.io/Fabric-Survival/share-cover.png?v=3">
 <meta property="og:url" content="https://kihara-ri.github.io/Fabric-Survival/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -55,7 +55,7 @@ select:focus-visible{outline:3px solid #d66b2b;outline-offset:3px}
 @media(max-width:700px){.packs{grid-template-columns:repeat(auto-fit,minmax(min(100%,286px),1fr));gap:14px}.pack svg{width:50px;height:50px}.release{font-size:13px}.intro{padding-bottom:136px}nav b{font-size:13px}nav div{gap:10px}h1{font-size:clamp(34px,10vw,48px)}#status{font-size:13px}}
 @media(max-width:370px){nav i{display:none}nav div{gap:7px}nav{font-size:13px}input{padding:8px}select{padding:8px 2px}}
 
-h1{margin:0 0 20px;width:min(42vw,480px);font-size:0}
+h1{margin:0 0 20px;width:min(48vw,580px);font-size:0}
 h1 canvas{width:100%;display:block;image-rendering:pixelated;filter:drop-shadow(0 4px #102f38)}
 nav i{background:linear-gradient(#98c76a 15%,#69a158 15% 38%,#93543b 38% 62%,#b67345 62% 80%,#77402f 80%);box-shadow:inset -6px 0 #0002,0 2px #061e25}
 nav b{color:#ffdf93}
@@ -69,7 +69,7 @@ h2:before{content:"";display:inline-block;width:10px;height:10px;margin:0 15px 4
 #share{padding-bottom:20px}
 #native{display:none}
 @media(max-width:700px){
- h1{width:min(80vw,380px)}
+ h1{width:min(90vw,425px)}
  .hero>canvas{height:300px;top:auto;object-position:78% 55%}
  .hero:before{background:linear-gradient(#102f38 calc(100% - 301px),#102f38e6 calc(100% - 205px),transparent calc(100% - 145px))}
  .intro{padding:20px 0 195px}
@@ -143,11 +143,17 @@ button[data-open]{width:auto;color:#116055;padding:0;background:none;box-shadow:
 header p a{text-decoration:underline;text-decoration-color:#ffdf93}
 #packs strong{color:#326759;font-size:14px}
 @media(max-width:370px){nav b{font-size:12px}header p{font-size:12px}}
+#rainbow{margin-top:24px;padding:16px 18px 16px 84px;position:relative;background:#e6eee4;scroll-margin-top:22px}
+#rainbow svg{position:absolute;left:18px;top:18px;width:48px;height:48px}
+#rainbow h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px}
+#rainbow a{font-size:14px;font-weight:600}
+#rainbow p{margin:0;font-size:14px;color:#345457}
+@media(max-width:600px){#rainbow{padding:14px}#rainbow h3{padding-left:54px;min-height:46px}#rainbow svg{width:40px;height:40px;left:12px;top:16px}}
 </style><link rel="stylesheet" href="controls.css">
-<header><nav class="wrap"><b><i></i>Kihara-Ri 的生存工坊</b><div><a href="#mods">模组</a><a href="#packs">材质</a><a href="#install">安装</a><a href="#share">分享</a></div></nav>
+<header><nav class="wrap"><b><i></i>kihara 生存工坊</b><div><a href="#mods">模组</a><a href="#packs">材质</a><a href="#install">安装</a><a href="#share">分享</a></div></nav>
 <div class="hero"><canvas width="480" height="160" aria-hidden="true"></canvas><div class="wrap intro">
-<a class="release" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">Fabric Survival @version@ · 查看更新 ↗</a>
-<h1 aria-label="原版生存+"><canvas width="97" height="20" aria-hidden="true">原版生存+</canvas></h1>
+<a class="release" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">Fabric 整合包 @version@ · 查看更新 ↗</a>
+<h1 aria-label="Vanilla survival"><canvas width="81" height="9" aria-hidden="true">Vanilla survival</canvas></h1>
 <p>Minecraft Java 版 @minecraft@ · @jars@ 模组 + <a href="#packs">@packs@ 材质包</a></p>
 
 <div class="actions"><a class="download" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest/download/Fabric-Survival.mrpack">↓ 下载整合包</a><a href="#install">如何安装？</a></div>
@@ -168,6 +174,17 @@ header p a{text-decoration:underline;text-decoration-color:#ffdf93}
 <div class="row"><h2 id="packTitle">材质包图鉴</h2><strong>@packs@ 个默认启用</strong></div>
 <p class="note">左为原版，右为启用后示意 · 按优先级从高到低排列</p>
 <div class="packs">@previews@</div>
+<aside id="rainbow">
+<svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="#eb7353" d="M0 13V7h2V5h2V3h8v2h2v2h2v6z"/>
+<path fill="#ffc85a" d="M2 13V8h2V6h2V5h4v1h2v2h2v5z"/>
+<path fill="#69b584" d="M4 13V9h2V7h4v2h2v4z"/>
+<path fill="#5183b4" d="M6 13V9h4v4z"/><path fill="#fff" d="M0 11h4v1h2v2H0zm10 1h2v-2h3v2h1v2h-6z"/>
+</svg>
+<h3>彩虹像素 <a href="https://afdian.com/a/Nan2uu">作者 南烛 Nan2uu ↗</a></h3>
+<p>可选 · 公开整合包未附带。请从作者处获取适配 Java 26.3 的 ZIP，旧版 v3.6.3 无法直接加载。</p>
+<p>选项 → 资源包 → 打开资源包文件夹，放入 ZIP 后启用，移到这 @packs@ 个包下方，点击「完成」。</p>
+</aside>
 </section>
 
 <dialog id="catalog" aria-labelledby="listTitle"><div class="row"><h2 id="listTitle">全部模组与材质</h2><button aria-label="关闭">×</button></div>
@@ -213,7 +230,7 @@ header p a{text-decoration:underline;text-decoration-color:#ffdf93}
 <textarea readonly aria-label="安装提示词全文"></textarea>
 </dialog>
 </main><footer class="wrap"><span>玩家自制整合包，与 Mojang 和 Microsoft 无隶属关系。</span><a href="https://github.com/Kihara-Ri/Fabric-Survival">GitHub 项目</a></footer>
-<script src="forest.js"></script><script src="gallery.js?v=2"></script>
+<script src="forest.js"></script><script src="gallery.js?v=3"></script>
 <script type="application/json" id="data">@scenes@</script><script src="scenes.js"></script><script src="controls.js" defer></script><script>
 const list=document.querySelector('ul'), field=document.querySelector('input'), btn=document.querySelector('#copy')
 const group=document.querySelector('select')
