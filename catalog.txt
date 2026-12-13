@@ -40,3 +40,18 @@ rI0hvYcd Visuality|水晶闪光和生物粒子细节
 gPCdW0Wr Make Bubbles Pop|气泡上浮与破裂效果
 OsZiaDHq CreativeCore|环境音效模组前置
 50dA9Sha Fresh Animations|生物动作与表情资源包，默认启用
+xv94TkTM Controlling|搜索快捷键并筛查按键冲突
+yBW8D80W LambDynamicLights|手持火把等物品时动态照明
+n6PXGAoM Better Statistics Screen|搜索、分类和排序生存统计
+pJogNFap Paginated Advancements|扩大进度界面，分页浏览成就
+uLbm7CG6 Language Reload|快速切换语言并设置备用语言
+kqJFAPU9 Better Mount HUD|改善骑乘时的状态栏
+m5T5xmUy BetterGrassify|改善草方块侧面纹理衔接
+smUP7V3r Durability Tooltip|在物品提示中查看剩余耐久
+w7ThoJFB Zoomify|平滑缩放视野，调节观察倍率
+5srFLIaK Better Clouds|立体云层与天空细节
+m0oRwcZx Camera Overhaul|行走、转向与飞行的镜头晃动
+fuuu3xnx Searchables|为按键设置提供搜索支持
+Eldc1g37 TCDCommons API|统计界面前置
+1eAoo2KR YetAnotherConfigLib|云层与缩放的配置界面前置
+LN9BxssP SuperMartijn642’s Config Lib|耐久提示配置前置

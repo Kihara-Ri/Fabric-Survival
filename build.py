@@ -17,7 +17,7 @@ for f in pack['files']:
         r'https://cdn\.modrinth\.com/data/(\w+)/versions/(\w+)/([^/?#]+)', url).groups()
     filename = unquote(filename)
     kind = 'resourcepack' if filename.endswith('.zip') else 'mod'
-    assert re.fullmatch(r'[\w.+-]+\.(jar|zip)', filename)
+    assert re.fullmatch(r'[\w.+\[\]-]+\.(jar|zip)', filename)
     assert f['path'] == kind + 's/' + filename and f['path'].lower() not in paths
     if kind == 'resourcepack':
         resources.append('file/' + filename)

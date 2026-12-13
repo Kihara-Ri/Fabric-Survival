@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "game": "minecraft",
-  "versionId": "26.3-2",
+  "versionId": "26.3-3",
   "name": "Fabric Survival 26.3",
   "files": [
     {
@@ -454,6 +454,171 @@
         "https://cdn.modrinth.com/data/50dA9Sha/versions/xfE3qfr5/FreshAnimations_v1.11.2_26.1%2B.zip"
       ],
       "fileSize": 778725
+    },
+    {
+      "path": "mods/yet_another_config_lib_v3-3.9.12+26.3-fabric.jar",
+      "hashes": {
+        "sha512": "1972859c87846bccbb40cd5c13ca82ffd4542d403b22cac49c073ce8dceebbf7e0b100cb2531170fa1c00b887d0559603bc253321e80e54488a40772bb2eef2d",
+        "sha1": "f653be8298b329fb5c9a46b79a3116f62359e500"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/1eAoo2KR/versions/GAdyZJj9/yet_another_config_lib_v3-3.9.12%2B26.3-fabric.jar"
+      ],
+      "fileSize": 1127152
+    },
+    {
+      "path": "mods/tcdcommons-5.10.0+fn-26.3.jar",
+      "hashes": {
+        "sha1": "7ef5511f79cbae7ec69f8b611e4b187a03377439",
+        "sha512": "cfd1dd623551c9a9205bf0aaa992294d6357e64e449678fd4e47e1555db92b8ba4b975c20b0265c454fb4016aaf85b7d16203ac02d5dbd874c0dbdf8eb1166ed"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/Eldc1g37/versions/Ux3EBNKE/tcdcommons-5.10.0%2Bfn-26.3.jar"
+      ],
+      "fileSize": 542496
+    },
+    {
+      "path": "mods/supermartijn642configlib-1.1.8a-fabric-mc26.3.jar",
+      "hashes": {
+        "sha1": "4460d7fde6244e7e540d0794691e987371963526",
+        "sha512": "bb60c29d409ed2749f7a4a08b2c6b95c110191914828a54aed7ed4be779362b5a8ba13f871b72b6dbb21059ae397ab1561db8e83aa988173eb63ae00d369bf03"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/LN9BxssP/versions/eYcALOr1/supermartijn642configlib-1.1.8a-fabric-mc26.3.jar"
+      ],
+      "fileSize": 206151
+    },
+    {
+      "path": "mods/better-clouds-1.15.2+26.3-fabric.jar",
+      "hashes": {
+        "sha512": "27bbf2ca11eb23f5038981344740d63d8b3c1bcb46a71efce31e306827a110b5b4a8c534eb21ef7085f779e03d267257e983f0af546208d3ae82728d6d18afee",
+        "sha1": "191662c1040cf181d5bc0d7c43ba14713e39e1ab"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/5srFLIaK/versions/naDsko0N/better-clouds-1.15.2%2B26.3-fabric.jar"
+      ],
+      "fileSize": 1359170
+    },
+    {
+      "path": "mods/bettermounthud-1.3.1.jar",
+      "hashes": {
+        "sha1": "f86040d5010c7aad1c677c7a7fefe52d3b386abd",
+        "sha512": "c7fff6ddc463178f7154d433a9dfe21443732d1f70f450a5e03860f631adb2f6a445d72fb59ac017f014add4881edf59d9960e9163d6d497d117bd16a8ae5295"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/kqJFAPU9/versions/M3Fe5t0L/bettermounthud-1.3.1.jar"
+      ],
+      "fileSize": 20780
+    },
+    {
+      "path": "mods/betterstats-5.10.0+fn-26.3.jar",
+      "hashes": {
+        "sha1": "5946913afb4bfb50b1e8e5776302f8f736bae1d5",
+        "sha512": "b01b99bea019679930541a989101cf50275f658ff1eb21648d4fa5c61399c321a184416676d07d30f5b8917486d7580546357192d764aa701fc15e10dcf7a2d1"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/n6PXGAoM/versions/ToZHtO1f/betterstats-5.10.0%2Bfn-26.3.jar"
+      ],
+      "fileSize": 427675
+    },
+    {
+      "path": "mods/BetterGrassify-1.8.8+fabric.26.3.jar",
+      "hashes": {
+        "sha512": "14cd361bb1f56d207a3e811a25d4af9bfc76d52bcd7bd9aad73ca8f334a7226ff3cb69d9890d4fc3cdd83eb4b630077b36870dcaff8149be178207ee2a9ea90d",
+        "sha1": "626f74d3265d140f80ebb5ca1703f43ba07ff1bd"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/m5T5xmUy/versions/8qcmuwZa/BetterGrassify-1.8.8%2Bfabric.26.3.jar"
+      ],
+      "fileSize": 89214
+    },
+    {
+      "path": "mods/CameraOverhaul-v2.1.2-fabric+mc[26.3-plus].jar",
+      "hashes": {
+        "sha1": "75bf51226af0323b851efe9dce441d606630288f",
+        "sha512": "a789f99369991107ea703027f9e2578c68d25d6794a812dec260e3729840810b765212e589ec8523163e993baa9c1d8e4a05510075661dc4023f92912c671d0b"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/m0oRwcZx/versions/7MLFDlIG/CameraOverhaul-v2.1.2-fabric%2Bmc%5B26.3-plus%5D.jar"
+      ],
+      "fileSize": 137233
+    },
+    {
+      "path": "mods/Controlling-fabric-26.3-26.3.4.jar",
+      "hashes": {
+        "sha512": "a3b4d3f5d764421c247c61251a0ee60a612dd2c2df35a998341b910f2e502a514b20aad3cb47df0a202a62e84edaf512bb27331406553e6ea9203410e9c04751",
+        "sha1": "c08b9b1ab6e5850c869ae4c22aa8205d164f7304"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/xv94TkTM/versions/V6AbRm67/Controlling-fabric-26.3-26.3.4.jar"
+      ],
+      "fileSize": 87230
+    },
+    {
+      "path": "mods/durabilitytooltip-1.2.0a-fabric-mc26.3.jar",
+      "hashes": {
+        "sha1": "c0c7de5d3ff29235eab689edc6704dfb804c8410",
+        "sha512": "8571dabf8d259110a36e1e93e2494f55b2a6886026ee7e7a57550702de17bcba73ca9de8100d0cf6aa1fe632af2aadcbdaec3a163bb581adf977de81d6ef0a4c"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/smUP7V3r/versions/5qPHfg1S/durabilitytooltip-1.2.0a-fabric-mc26.3.jar"
+      ],
+      "fileSize": 21023
+    },
+    {
+      "path": "mods/lambdynamiclights-4.13.1+26.3.jar",
+      "hashes": {
+        "sha1": "55f32468fa1d515a637a65688bc02e03f35d329d",
+        "sha512": "c65af11f91ac026e2c88030ccee91bbd9c40f35c5b9945aad845bf7d2b7277340332898f65f11bcb9ec09a8e026ab08eb3da279eddbcc11e0144c66d3d2240e6"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/yBW8D80W/versions/psn1Sf1S/lambdynamiclights-4.13.1%2B26.3.jar"
+      ],
+      "fileSize": 1345731
+    },
+    {
+      "path": "mods/language-reload-1.7.8+26.3.jar",
+      "hashes": {
+        "sha512": "6366596875e9fa33b6b8119d08e5c18f3514662e319a735cedc8addb00bff4cf3179f3a33533b2070c1ddd776f23e6a5f22b69d0da0589f3091f0db9eead1d43",
+        "sha1": "e6fd2df83d1d3d0f352a7e45eaf76f4551c136f2"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/uLbm7CG6/versions/QVn4cccd/language-reload-1.7.8%2B26.3.jar"
+      ],
+      "fileSize": 79325
+    },
+    {
+      "path": "mods/paginatedadvancements-2.9.0+26.3.jar",
+      "hashes": {
+        "sha1": "76a9a14faccc32368d6d58f4a48c05ea5bdbf3ae",
+        "sha512": "26960fcc8aa8e69b2a609cf5ab43c3797254e8b12eb07def0b899240f3c56ba644da66302974d928155142be13fdc52032d24129eda52e9070b1edc240df2ee4"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/pJogNFap/versions/coMs94me/paginatedadvancements-2.9.0%2B26.3.jar"
+      ],
+      "fileSize": 84102
+    },
+    {
+      "path": "mods/Searchables-fabric-26.3-1.0.3.jar",
+      "hashes": {
+        "sha512": "70d4b55990beaa0a5902d8d1b92243430a0e3abaab177dd2273c0996fba6eac566f727802f78be3a9498feac71f7e83b500d0844ae30f33666cf90ee7f167b35",
+        "sha1": "2712ba020dd0d373fb39c399c89497340e290117"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/fuuu3xnx/versions/wV79bLRS/Searchables-fabric-26.3-1.0.3.jar"
+      ],
+      "fileSize": 79857
+    },
+    {
+      "path": "mods/zoomify-2.17.2+mc26.3-universal.jar",
+      "hashes": {
+        "sha1": "e32d4b48c0e07cc38056594836834f5cafd5cbc9",
+        "sha512": "5565307333e60c837a0fce541833a6c424f5f1f26115dafb7a035d4ba6d74ef56c9b3230b8511b04f70ce3b8148ec31fd444f58762cb618673f6412ec4775c2d"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/w7ThoJFB/versions/TmQ26dl5/zoomify-2.17.2%2Bmc26.3-universal.jar"
+      ],
+      "fileSize": 580221
     }
   ],
   "dependencies": {
