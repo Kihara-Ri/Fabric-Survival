@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "game": "minecraft",
-  "versionId": "26.3-3",
+  "versionId": "26.3-4",
   "name": "Fabric Survival 26.3",
   "files": [
     {
@@ -445,17 +445,6 @@
       "fileSize": 1422746
     },
     {
-      "path": "resourcepacks/FreshAnimations_v1.11.2_26.1+.zip",
-      "hashes": {
-        "sha512": "c0a529479b9e43465d8b5c5f939711fded92d92fd26053b75fcbe0560046e23655f2d429d108b286cbfceb0470960b5a519ac2311ab108899b7529b76a9e9e30",
-        "sha1": "8176a3c13963aac2adc1f12214ceabfc45127ab2"
-      },
-      "downloads": [
-        "https://cdn.modrinth.com/data/50dA9Sha/versions/xfE3qfr5/FreshAnimations_v1.11.2_26.1%2B.zip"
-      ],
-      "fileSize": 778725
-    },
-    {
       "path": "mods/yet_another_config_lib_v3-3.9.12+26.3-fabric.jar",
       "hashes": {
         "sha512": "1972859c87846bccbb40cd5c13ca82ffd4542d403b22cac49c073ce8dceebbf7e0b100cb2531170fa1c00b887d0559603bc253321e80e54488a40772bb2eef2d",
@@ -619,6 +608,72 @@
         "https://cdn.modrinth.com/data/w7ThoJFB/versions/TmQ26dl5/zoomify-2.17.2%2Bmc26.3-universal.jar"
       ],
       "fileSize": 580221
+    },
+    {
+      "path": "resourcepacks/XK redstone display 26.3.0.zip",
+      "downloads": [
+        "https://cdn.modrinth.com/data/4ueVo9s5/versions/gNtjiVyH/XK%20redstone%20display%2026.3.0.zip"
+      ],
+      "hashes": {
+        "sha1": "8cd6766f06354086fc5d1656164d94cad91507b0",
+        "sha512": "ecd84201ad6d72076db05c59b6d2b20f62e149a05a17d36098b6043bee32126cd23a950a4acbc17678dcb1f2b910bf532c34dfd78b5771a5f52a153b979f5406"
+      },
+      "fileSize": 1407696
+    },
+    {
+      "path": "resourcepacks/FreshAnimations_v1.11.2_26.1+.zip",
+      "hashes": {
+        "sha512": "c0a529479b9e43465d8b5c5f939711fded92d92fd26053b75fcbe0560046e23655f2d429d108b286cbfceb0470960b5a519ac2311ab108899b7529b76a9e9e30",
+        "sha1": "8176a3c13963aac2adc1f12214ceabfc45127ab2"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/50dA9Sha/versions/xfE3qfr5/FreshAnimations_v1.11.2_26.1%2B.zip"
+      ],
+      "fileSize": 778725
+    },
+    {
+      "path": "resourcepacks/Clear Glass.zip",
+      "downloads": [
+        "https://cdn.modrinth.com/data/8xarMRgl/versions/Ib6E3iA2/Clear%20Glass.zip"
+      ],
+      "hashes": {
+        "sha1": "0632b47a8ea84fb060ead7479a17c2de74e90f57",
+        "sha512": "6def4237c49826b491666f78b8e11545fe298d709306eacbb801f43657728e1943dd7cc0cc549e23aebfacd06443c8f1d972f57d478804b93fe124a54603ca72"
+      },
+      "fileSize": 79341
+    },
+    {
+      "path": "resourcepacks/GhostDotDev's Music Discs With Covers 1.20-26.3.zip",
+      "downloads": [
+        "https://cdn.modrinth.com/data/zROZDtXv/versions/gZmnKzNQ/GhostDotDev%27s%20Music%20Discs%20With%20Covers%201.20-26.3.zip"
+      ],
+      "hashes": {
+        "sha1": "e8526264cd0e60b6ec3a4f199e26647264862bf9",
+        "sha512": "110b9f7e633ca8ca42985df22d2a9d183bbecbd9d868667fd0a5ccb9d27101b1ea4830ab7315d717d7f089b419dfe565c509ef34e5fe8651a3793831cd1b53dc"
+      },
+      "fileSize": 26100
+    },
+    {
+      "path": "resourcepacks/Low Fire 26.3.zip",
+      "downloads": [
+        "https://cdn.modrinth.com/data/dMP1Fvla/versions/2vI9P78N/Low%20Fire%2026.3.zip"
+      ],
+      "hashes": {
+        "sha512": "bbbf48a2f3cfef0fbba0dc9ea685758b86c1138340d814e8d8ab30196d34914ebe3acd63c39e65e9e5c16ab4d1e4d64581773519b1965dad65ec091c310dc4cb",
+        "sha1": "6de4453cbbaeaa93ff3ac37591ebef533c95d7c3"
+      },
+      "fileSize": 72827
+    },
+    {
+      "path": "resourcepacks/Small Low Shield & Totem 26.3.zip",
+      "downloads": [
+        "https://cdn.modrinth.com/data/WSIGi3v5/versions/E7j90EoD/Small%20Low%20Shield%20%26%20Totem%2026.3.zip"
+      ],
+      "hashes": {
+        "sha512": "900a6dbc172d0b2b6197df53c6dd49d330b2fe57c9833501c98624317df518158f6da460de95d61076a16b5a39f10c0518aab6942455a1b2c6751f4350e8f912",
+        "sha1": "0c6a56d970f5b9fdf6ba61621cd17883d8f3fb91"
+      },
+      "fileSize": 359289
     }
   ],
   "dependencies": {

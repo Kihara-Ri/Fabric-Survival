@@ -1,9 +1,7 @@
-本版包含 55 个模组（含前置）和 1 个默认启用的 Fresh Animations 资源包。适用于 Minecraft Java 26.3、Fabric Loader 0.20.1 和 Java 25。
+Minecraft Java 26.3，Fabric Loader 0.20.1，Java 25。保留 55 个模组和 Fresh Animations，新增 XeKr 红石显示、连接玻璃、唱片封面、低火、小盾牌与图腾，共 6 个默认启用的资源包。
 
-新增快捷键搜索、统计与进度界面、快速切换语言、骑乘状态栏和耐久提示。画面方面加入动态照明、草地纹理、立体云层、镜头动作和视野缩放。共新增 11 个功能模组和 4 个前置。
+新实例可直接导入。手动调整时，请把唱片封面和低火放在红显上方。未附带光影包。
 
-如果不习惯镜头晃动，可关闭 Camera Overhaul。开启光影后若出现重复光照或云层异常，可先检查 LambDynamicLights 和 Better Clouds。动态照明不会改变实际刷怪条件。
-
-建议导入新实例，以免覆盖个人设置。若没有生物动画，请在「选项 → 资源包」中启用 Fresh Animations。未附带光影包。TweakerMore 仍为测试版，未加入 AutoFish。未实测游戏启动和 PCL2 导入。
+已在 Mac 的独立测试实例加载全部资源包并进入单人世界。XeKr 26.3.0 的发布标签只到快照，游戏忽略了一个路径不规范的压力板模型，并报告部分模型粒子纹理缺失。Clear Glass 的 8×8 纹理让方块图集的 mipmap 层级从 4 降至 3。未逐项验证所有方块外观或 PCL2 导入。
 
 [安装指南与完整清单](https://kihara-ri.github.io/Fabric-Survival/)

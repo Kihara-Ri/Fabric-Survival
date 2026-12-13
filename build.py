@@ -17,7 +17,7 @@ for f in pack['files']:
         r'https://cdn\.modrinth\.com/data/(\w+)/versions/(\w+)/([^/?#]+)', url).groups()
     filename = unquote(filename)
     kind = 'resourcepack' if filename.endswith('.zip') else 'mod'
-    assert re.fullmatch(r'[\w.+\[\]-]+\.(jar|zip)', filename)
+    assert re.fullmatch(r"[\w.+\[\] '&-]+\.(jar|zip)", filename)
     assert f['path'] == kind + 's/' + filename and f['path'].lower() not in paths
     if kind == 'resourcepack':
         resources.append('file/' + filename)
@@ -34,7 +34,7 @@ archive = out / 'Fabric-Survival.mrpack'
 with zipfile.ZipFile(archive,'w') as z:
     z.writestr(zipfile.ZipInfo('modrinth.index.json'), json.dumps(pack,indent=2), zipfile.ZIP_DEFLATED)
     if resources:
-        options = 'resourcePacks:' + json.dumps(['vanilla','fabric',*resources],separators=(',',':')) + '\n'
+        options = 'resourcePacks:' + json.dumps(['vanilla',*resources],separators=(',',':')) + '\n'
         z.writestr(zipfile.ZipInfo('overrides/options.txt'), options)
 with zipfile.ZipFile(archive) as z:
     assert not z.testzip() and json.loads(z.read('modrinth.index.json')) == pack

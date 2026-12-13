@@ -55,3 +55,8 @@ fuuu3xnx Searchables|为按键设置提供搜索支持
 Eldc1g37 TCDCommons API|统计界面前置
 1eAoo2KR YetAnotherConfigLib|云层与缩放的配置界面前置
 LN9BxssP SuperMartijn642’s Config Lib|耐久提示配置前置
+4ueVo9s5 XeKr 红石显示|红石信号强度、机械方向与方块状态
+8xarMRgl Clear Glass|配合 Continuity 连接玻璃纹理
+zROZDtXv Music Discs With Covers|用专辑封面区分唱片
+dMP1Fvla Low Fire|低火，减少着火时的火焰遮挡
+WSIGi3v5 Smaller Totem & Shield|缩小并下移盾牌和不死图腾
