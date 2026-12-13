@@ -1,13 +1,19 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fabric Survival · Minecraft @minecraft@ 生存整合包</title>
-<meta name="description" content="地图、建筑投影、生电和性能优化。下载 Fabric Survival，和朋友一起玩 Minecraft Java @minecraft@。">
+<title>Kihara-Ri 的 Fabric Survival · Minecraft @minecraft@ 生电生存整合包</title>
+<meta name="description" content="@jars@ 个模组和 @packs@ 个资源包，含地图、建筑投影、红显和生物动画。下载 Fabric Survival，和朋友一起玩 Minecraft Java @minecraft@。">
+<meta property="og:title" content="Kihara-Ri 的 Fabric Survival · Minecraft @minecraft@">
+<meta property="og:description" content="@jars@ 个模组，@packs@ 个默认启用的资源包。查看材质对比、下载和安装指南。">
+<meta property="og:image" content="https://kihara-ri.github.io/Fabric-Survival/share-cover.png">
+<meta property="og:url" content="https://kihara-ri.github.io/Fabric-Survival/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f9f5;color:#102f38;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 a{color:#115e59;text-underline-offset:4px}a:hover{color:#9a4325}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #d66b2b;outline-offset:4px}
 .wrap{width:min(1040px,90%);margin:auto}header{background:#102f38;color:white}nav,nav div,.actions,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:20px}
 nav{height:66px}nav a,header a{color:white;text-decoration:none}nav a:hover,header a:hover{color:#ffdc86}nav b{display:flex;gap:10px;align-items:center}nav i{width:20px;height:20px;background:linear-gradient(#ffdc86 35%,#af6140 35%);box-shadow:inset -6px -3px #0002}
-.hero{position:relative;isolation:isolate;overflow:hidden}canvas{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:76% 50%;image-rendering:pixelated;z-index:-2}
+.hero{position:relative;isolation:isolate;overflow:hidden}.hero>canvas{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:76% 50%;image-rendering:pixelated;z-index:-2}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#102f38f5,#102f38cb 33%,#102f3800 66%);z-index:-1}
 .intro{padding:clamp(48px,6vw,92px) 0}
 h1{font:900 clamp(42px,6vw,88px)/.98 "Arial Black",system-ui;letter-spacing:-.055em;margin:0 0 22px;text-shadow:0 3px #102f38}
@@ -17,41 +23,127 @@ small{font-size:14px}main{padding:42px 0}section{scroll-margin-top:22px}h2{font-
 .guide{display:grid;grid-template-columns:1fr 1fr;gap:26px 52px}.note,footer,li span{color:#446168}.note{font-size:14px;margin-top:18px}
 #mods,#share{margin-top:36px;border-top:1px solid #c7d6cf;padding-top:32px}.row h2{margin:0}input{font:inherit;min-width:0;width:min(46%,300px);padding:8px 12px;background:white;color:inherit;border:1px solid #829a92;border-radius:5px}
 ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:0 24px;align-content:start;height:355px;overflow:auto;scrollbar-gutter:stable}
-li{height:87px;border-bottom:1px solid #d7e2dc;display:flex;flex-direction:column;justify-content:center}li[hidden]{display:none}li a{font-weight:680}li span{font-size:14px}
+li{height:88.75px;border-bottom:1px solid #d7e2dc;display:flex;flex-direction:column;justify-content:center}li[hidden]{display:none}li a{font-weight:680}li span{font-size:14px}
 #share{display:flex;align-items:center;gap:20px}img{width:clamp(92px,17vw,148px);image-rendering:pixelated}
 button{font:inherit;font-weight:650;color:white;background:#185752;padding:9px 12px;border:0;border-radius:4px;width:146px;cursor:pointer}button:hover{background:#102f38}
 footer{flex-wrap:wrap;font-size:14px;padding:24px 0 44px}#status{display:block;min-height:24px}
-@media(max-width:700px){nav,nav div,.row{gap:12px}nav{font-size:14px}nav b{gap:6px}.guide{grid-template-columns:1fr;gap:16px}.intro{padding:32px 0 148px}.hero:before{background:linear-gradient(#102f38ee,#102f38ad 44%,transparent 78%)}canvas{object-position:80% 50%}.actions{gap:15px;font-size:15px}.download{padding:11px 14px}h2{font-size:21px}#share{gap:12px}header p{font-size:14px}small{font-size:12px}main{padding:30px 0}}
+@media(max-width:700px){nav,nav div,.row{gap:12px}nav{font-size:14px}nav b{gap:6px}.guide{grid-template-columns:1fr;gap:16px}.intro{padding:32px 0 148px}.hero:before{background:linear-gradient(#102f38ee,#102f38ad 44%,transparent 78%)}.hero>canvas{object-position:80% 50%}.actions{gap:15px;font-size:15px}.download{padding:11px 14px}h2{font-size:21px}#share{gap:12px}header p{font-size:14px}small{font-size:12px}main{padding:30px 0}}
+
+#packs{margin-bottom:36px;padding-bottom:32px;border-bottom:1px solid #c7d6cf}
+#packs h2{margin:0}
+#packs .note{margin:6px 0 16px}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;counter-reset:priority}
+
+.pack{display:grid;grid-template-columns:44px 1fr;gap:12px 10px;align-items:center;position:relative;color:#446168;text-decoration:none;font-size:14px;line-height:1.55;counter-increment:priority}
+.pack svg{width:44px;height:44px;background:#d6e5d9;box-shadow:inset 3px 3px #b6cbbf,inset -3px -3px #fff;shape-rendering:crispEdges}
+.pack b{font-size:16px;color:#123c3e}
+.pack b:after{content:" ↗";font-size:12px;color:#548076}
+.pack:hover b{text-decoration:underline;text-underline-offset:4px}
+.pack canvas{width:100%;height:auto;image-rendering:pixelated;grid-column:1/-1;grid-row:1;border:3px solid #193b41;background:#193b41}
+.pack:before,.pack:after{position:absolute;top:6px;background:#142e35e6;color:white;font-size:12px;padding:1px 6px}
+.pack:before{content:counter(priority)" · 原版";left:6px}
+.pack:after{content:attr(data-caption);left:calc(50% + 6px);color:#ffe097}
+.release{display:inline-block;color:#ffdc86;font-size:14px;font-weight:650;margin-bottom:14px;text-decoration:underline;text-underline-offset:4px}
+.filters{display:flex;gap:10px;margin:16px 0 6px}
+.filters input{flex:1;width:auto}
+select{font:inherit;max-width:44%;color:#102f38;background:white;padding:8px;border:1px solid #829a92;border-radius:5px}
+select:focus-visible{outline:3px solid #d66b2b;outline-offset:3px}
+#status{height:28px;line-height:28px}
+#install .note{padding-left:14px;border-left:3px solid #8fb7aa}
+@media(max-width:1000px){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.packs{grid-template-columns:repeat(auto-fit,minmax(min(100%,286px),1fr));gap:14px}.pack svg{width:50px;height:50px}.release{font-size:13px}.intro{padding-bottom:136px}nav b{font-size:13px}nav div{gap:10px}h1{font-size:clamp(34px,10vw,48px)}#status{font-size:13px}}
+@media(max-width:370px){nav i{display:none}nav div{gap:7px}nav{font-size:13px}input{padding:8px}select{padding:8px 2px}}
+
+h1{margin:0 0 20px;width:min(47vw,565px);font-size:0}
+h1 canvas{width:100%;display:block;image-rendering:pixelated;filter:drop-shadow(0 4px #102f38)}
+nav i{background:linear-gradient(#98c76a 15%,#69a158 15% 38%,#93543b 38% 62%,#b67345 62% 80%,#77402f 80%);box-shadow:inset -6px 0 #0002,0 2px #061e25}
+nav b{color:#ffdf93}
+.download,button{border-radius:0;box-shadow:inset 3px 3px #ffffff54,inset -3px -4px #0002,0 3px #08272e}
+.download:active,button:active{transform:translateY(2px)}
+#packs .order{margin:0 0 18px;color:#295945;font-weight:600;font-size:14px}
+h2:before{content:"";display:inline-block;width:10px;height:10px;margin:0 15px 4px 2px;background:#599375;box-shadow:4px 4px #21534d}
+.packs{row-gap:26px}
+.intro small{display:block;margin-top:18px}
+#tips{padding-top:30px}
+#share{padding-bottom:20px}
+#native{display:none}
+@media(max-width:700px){
+ h1{width:min(90vw,425px)}
+ .hero>canvas{height:300px;top:auto;object-position:78% 55%}
+ .hero:before{background:linear-gradient(#102f38 calc(100% - 301px),#102f38e6 calc(100% - 205px),transparent calc(100% - 145px))}
+ .intro{padding:20px 0 195px}
+ .actions{margin-top:18px}
+ #share a{display:none}
+ #native.supported{display:inline-block}
+ #share button{width:128px}
+ .pack div{font-size:13px}
+}
+@media(max-width:370px){nav b{font-size:12px}.pack b{font-size:15px}}
 </style>
-<header><nav class="wrap"><b><i></i>Fabric Survival</b><div><a href="#install">安装</a><a href="#mods">模组</a><a href="#share">分享</a></div></nav>
+<header><nav class="wrap"><b><i></i>Kihara-Ri 的小屋</b><div><a href="#packs">材质</a><a href="#install">安装</a><a href="#mods">模组</a><a href="#share">分享</a></div></nav>
 <div class="hero"><canvas width="480" height="160" aria-hidden="true"></canvas><div class="wrap intro">
-<h1>Fabric Survival</h1>
+<a class="release" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">整合包 @version@ · 查看更新 ↗</a>
+<h1 aria-label="Fabric Survival"><canvas width="79" height="9" aria-hidden="true">Fabric Survival</canvas></h1>
 <p>Minecraft Java 版 @minecraft@　·　@jars@ 模组 + @packs@ 资源包</p>
-<p>生物动作、自然音效、地图与建筑投影。</p>
-<div class="actions"><a class="download" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest/download/Fabric-Survival.mrpack">↓ 下载整合包</a><a href="#install">如何安装？</a></div>
-<small>.mrpack　@size@ KB　·　首次安装需要联网下载模组</small></div></div></header>
-<main class="wrap"><section id="install"><h2>安装到新实例</h2>
-<div class="guide"><div><h3>Windows · PCL2</h3>把下载的 .mrpack 文件直接拖进新版 PCL2 窗口，无需解压。确认安装后，等待下载完成再启动。</div>
-<div><h3>macOS / Windows / Linux</h3>打开 <a href="https://prismlauncher.org/download/">Prism Launcher</a>，选择「添加实例 → 导入」，选中整合包。也可以用 <a href="https://modrinth.com/app">Modrinth App</a> 导入。</div></div>
-<p class="note">默认启用 @packs@ 个资源包。若需手动排序，请把唱片封面和低火放在红显上方。<br>使用 Java 25 和 Fabric Loader @fabric-loader@。请先备份旧存档，再用副本测试。多人游戏请遵守服务器对自动放置、破基岩等功能的规定。</p></section>
-<section id="mods"><div class="row"><h2>模组与资源包</h2><input type="search" placeholder="搜索名称或功能" aria-label="搜索模组名称或功能"></div>
-<small id="status" role="status">共 @count@ 个，点击名称查看对应版本</small><ul tabindex="0" aria-label="可滚动的模组与资源包">@mods@</ul></section>
-<section id="share"><a href="share.png"><img src="share.png" alt="打开分享页二维码原图"></a><div><h2>和朋友一起玩</h2><p>扫码打开此页，或把固定链接发给朋友。</p><button>复制分享链接</button></div></section>
-<section><h2>版本说明</h2><p>当前版本 @version@　<a href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">查看本次更新</a></p></section>
+<p>我用这套配置跑图、搭机器，也给生物添了点表情。</p>
+<div class="actions"><a class="download" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest/download/Fabric-Survival.mrpack">↓ 下载 .mrpack</a><a href="#install">如何安装？</a></div>
+<small>文件 @size@ KB · 安装时另下载约 @mb@ MB　<a href="#tips">兼容说明 ↘</a></small></div></div></header>
+<main class="wrap">
+<section id="packs">
+<h2>默认启用的 @packs@ 个资源包</h2>
+<p class="note">左为原版，右为启用后的像素示意。点击查看作者页面。</p>
+<p class="order">优先级从高到低 · 低火和唱片封面需排在红显上方。</p><div class="packs">@previews@</div>
+</section>
+<section id="install"><h2>安装到新实例</h2>
+<div class="guide"><div><h3>macOS / Windows / Linux</h3>打开 <a href="https://prismlauncher.org/download/">Prism Launcher</a>，选择「添加实例 → 导入」，选中整合包。也可以用 <a href="https://modrinth.com/app">Modrinth App</a> 导入。</div><div><h3>Windows · PCL2 <small>（未实测）</small></h3>把下载的 .mrpack 文件直接拖进新版 PCL2 窗口，无需解压。确认安装后，等待下载完成再启动。</div>
+</div>
+<p class="note">安装时需联网下载。使用 Java 25 和 Fabric Loader @fabric-loader@。含 Iris，光影包需另行下载。<br>已有旧版？请先备份存档，导入新实例后用副本测试。若材质未生效，在「选项 → 资源包」中按<a href="#packs">上方顺序</a>启用。</p></section>
+<section id="mods"><h2>模组与资源包</h2><div class="filters"><select aria-label="按类型筛选"><option value="">全部类型</option>@filters@</select><input type="search" placeholder="搜索名称或功能" aria-label="搜索模组名称或功能"></div>
+<small id="status" role="status">共 @count@ 项，点击名称查看对应版本</small><ul tabindex="0" aria-label="可滚动的模组与资源包">@mods@</ul></section>
+<section id="share"><a href="share.png"><img src="share.png" alt="打开分享页二维码原图"></a><div><h2>和朋友一起玩</h2><p>把这个地址发给朋友，以后更新也用同一个链接。</p><button id="copy">复制分享链接</button> <button id="native">系统分享</button></div></section>
+<section id="tips"><h2>使用提示</h2><p class="note">已在 Mac 上加载 @jars@ 个模组和 @packs@ 个资源包并进入单人世界。红显有少量模型和粒子贴图警告，连接玻璃会让方块图集的 mipmap 层级从 4 降至 3。<a href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">查看 @version@ 测试说明</a></p><p class="note">联机前请确认服务器允许自动放置、破基岩等辅助功能。</p></section>
 </main><footer class="wrap"><span>玩家自制整合包，与 Mojang 和 Microsoft 无隶属关系。</span><a href="https://github.com/Kihara-Ri/Fabric-Survival">GitHub 项目</a></footer>
-<script src="forest.js"></script><script>
-const list=document.querySelector('ul'), field=document.querySelector('input'), btn=document.querySelector('button')
-field.oninput=()=>{
- let count=0
+<script src="forest.js"></script><script src="gallery.js"></script><script>
+const list=document.querySelector('ul'), field=document.querySelector('input'), btn=document.querySelector('#copy')
+const group=document.querySelector('select')
+const statusLine=document.querySelector('#status')
+let results=[...list.children]
+function showRange(){
+ if(!results.length){statusLine.textContent='没有匹配项，请更换类型或关键词';return}
+ const bounds=list.getBoundingClientRect()
+ let first=0,last=0
+ results.forEach((item,index)=>{
+  const box=item.getBoundingClientRect()
+  if(box.bottom>bounds.top+1 && box.top<bounds.bottom-1){
+   if(!first)first=index+1
+   last=index+1
+  }
+ })
+ const overflow=list.scrollHeight>list.clientHeight
+ statusLine.textContent=overflow?'第 '+first+'–'+last+' 项 / 共 '+results.length+' 项 · 滚动查看更多':'共 '+results.length+' 项，点击名称查看版本'
+}
+list.addEventListener('scroll',showRange)
+new ResizeObserver(showRange).observe(list)
+field.oninput=group.onchange=()=>{
+ const query=field.value.trim().toLowerCase()
+ results=[]
  for(const item of list.children){
-  item.hidden=!item.textContent.toLowerCase().includes(field.value.trim().toLowerCase())
-  if(!item.hidden)count++
+  item.hidden=(group.value && item.dataset.group!==group.value) || !item.textContent.toLowerCase().includes(query)
+  if(!item.hidden)results.push(item)
  }
  list.scrollTop=0
- document.querySelector('#status').textContent=count?'共 '+count+' 个，点击名称查看对应版本':'没有找到，试试「地图」或「投影」'
+ showRange()
+}
+const url='https://kihara-ri.github.io/Fabric-Survival/'
+const nativeShare=document.querySelector('#native')
+if(navigator.share){
+ nativeShare.classList.add('supported')
+ nativeShare.onclick=async()=>{
+  try{await navigator.share({title:document.title,url})}
+  catch(error){if(error.name!=='AbortError')btn.click()}
+ }
 }
 btn.onclick=async()=>{
- const url='https://kihara-ri.github.io/Fabric-Survival/'
  try{await navigator.clipboard.writeText(url);btn.textContent='链接已复制';setTimeout(()=>btn.textContent='复制分享链接',2000)}
  catch{window.prompt('请复制分享链接',url)}
 }
