@@ -51,3 +51,26 @@
 .catalogKeys{position:absolute;right:2px;top:3px;color:#165954;background:transparent;width:auto;padding:1px 6px;font-size:12px;box-shadow:none;text-decoration:underline;text-underline-offset:2px}
 .catalogKeys:hover{color:white}
 #catalog li:has(.catalogKeys) a{max-width:calc(100% - 56px);line-height:1.35}
+.handoff{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#143840;color:#fff4cc;padding:18px}
+.handoff>div{display:flex;align-items:center;gap:16px}
+.agentCopy,#editPlan{width:174px;height:46px;padding:0}
+.agentCopy{background:#ffdb85;color:#143840}
+.agentCopy:hover{background:#ffebb9}
+.agentCopy:disabled,#editPlan:disabled{opacity:.65;cursor:wait}
+#editPlan{width:112px}
+#editPlan:hover{background:#216968}
+#summary{font-size:14px}
+.agentHint{font-size:14px;color:#446168;margin:12px 0 24px}
+#keys .agentCopy{width:100%;margin-top:12px;height:40px}
+#keys #keyList{height:clamp(160px,36dvh,392px)}
+#keySummary{min-height:42px}
+#manualCopy{max-width:680px}
+#manualCopy textarea{background:#eef3ed;color:#143840;width:100%;height:40dvh;font:14px/1.6 monospace;resize:none;padding:12px}
+@media(max-width:700px){
+ .handoff{display:grid;grid-template-columns:minmax(0,1fr);padding:12px}
+ .handoff>div{gap:8px;justify-content:space-between}
+ .handoff button{width:100%}
+ #summary{font-size:12px;text-align:right}
+ #editPlan{font-size:14px;width:96px;flex:none}
+ #keySummary{min-height:54px}
+}

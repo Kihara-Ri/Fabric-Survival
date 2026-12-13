@@ -1,5 +1,5 @@
 """Build the Modrinth archive and static page from a pinned manifest."""
-import hashlib, html, json, re, shutil, sys, zipfile
+import hashlib, html, json, re, shutil, subprocess, sys, zipfile
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -61,7 +61,10 @@ digest = hashlib.sha256(archive.read_bytes()).hexdigest()
 (out/'SHA256SUMS').write_text(f'{digest}  {archive.name}\n')
 bindings=json.loads(Path("keys.json").read_text())
 assert len(bindings)==len(set(row[2] for row in bindings))
-editor = dict(keys=bindings,pack=pack,options=options)
+revision = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
+assert re.fullmatch('[a-f0-9]{40}',revision)
+hashes = {f:hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in ('agent.py','pack.json','keys.json')}
+editor = dict(keys=bindings,pack=pack,options=options,revision=revision,hashes=hashes)
 (site/"controls.json").write_text(json.dumps(editor,ensure_ascii=False,separators=(',',':')))
 scenes = []
 for block in Path('scenes.txt').read_text().strip().split('\n\n'):

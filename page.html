@@ -170,7 +170,13 @@ button[data-open]{width:auto;color:#116055;padding:0;background:none;box-shadow:
 <dialog id="catalog" aria-labelledby="listTitle"><div class="row"><h2 id="listTitle">全部模组与材质</h2><button aria-label="关闭">×</button></div>
 <div class="filters"><select aria-label="按类型筛选"><option value="">全部类型</option>@filters@</select><input type="search" placeholder="搜名称或功能" aria-label="搜索模组名称或功能"></div>
 <small id="status" role="status">共 @count@ 项</small><ul tabindex="0" aria-label="可滚动的模组与资源包">@mods@</ul></dialog>
-<section id="install"><h2>导入整合包</h2>
+<section id="install"><h2>交给 Agent 安装</h2>
+<div class="handoff">
+<div><button id="editPlan" disabled>设置快捷键</button><span id="summary">正在读取方案…</span></div>
+<button class="agentCopy" disabled>复制安装提示词</button>
+</div>
+<p class="agentHint">粘贴给能操作电脑的 Agent，安装到新实例。账号登录由你完成。</p>
+<h3>手动导入</h3>
 <div class="steps"><span>① 打开 <a href="https://prismlauncher.org/download/">Prism Launcher ↗</a></span><span>② 添加实例 → 导入</span><span>③ 选择下载的 .mrpack</span></div>
 <p class="note">Java 25 · Fabric @fabric-loader@ · 光影包另下　<button data-open="tips">PCL2 与兼容说明 ↗</button></p></section>
 <dialog id="tips" aria-labelledby="notesTitle"><div class="row"><h2 id="notesTitle">安装与兼容说明</h2><button aria-label="关闭">×</button></div>
@@ -187,7 +193,8 @@ button[data-open]{width:auto;color:#116055;padding:0;background:none;box-shadow:
 <div id="keyNote" role="status"></div>
 <div id="keyList" tabindex="0"></div>
 <div class="keyActions"><button id="readKeys">导入按键</button><input hidden id="keyFiles" type="file" accept=".txt,.json" multiple><button id="clearKeys">恢复默认</button><button id="exportPack">下载个人整合包</button></div>
-<small>以 @version@ 默认值为准。可导入 options.txt 和模组按键 JSON，文件只在本机读取。个人包用于新实例。</small>
+<button class="agentCopy" disabled>复制安装提示词</button>
+<small id="keySummary">读取方案中…</small>
 </dialog>
 <dialog id="changeKey" aria-labelledby="changeTitle">
 <div class="row"><h2 id="changeTitle">修改快捷键</h2><button aria-label="关闭">×</button></div>
@@ -196,6 +203,11 @@ button[data-open]{width:auto;color:#116055;padding:0;background:none;box-shadow:
 <div class="keyActions"><select id="pickKey" aria-label="手动选键"></select><button id="unbind">解绑</button><button id="defaultKey">默认</button></div>
 <div id="checkKey" role="status"></div>
 <div class="keyActions"><button id="cancelKey">取消</button><button id="saveKey">保存按键</button></div>
+</dialog>
+<dialog id="manualCopy" aria-labelledby="manualTitle">
+<div class="row"><h2 id="manualTitle">安装提示词</h2><button aria-label="关闭">×</button></div>
+<p>浏览器未允许直接复制，请复制下方全文。</p>
+<textarea readonly aria-label="安装提示词全文"></textarea>
 </dialog>
 </main><footer class="wrap"><span>玩家自制整合包，与 Mojang 和 Microsoft 无隶属关系。</span><a href="https://github.com/Kihara-Ri/Fabric-Survival">GitHub 项目</a></footer>
 <script src="forest.js"></script><script src="gallery.js"></script>
