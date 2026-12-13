@@ -20,16 +20,17 @@ h1{font:900 clamp(42px,6vw,88px)/.98 "Arial Black",system-ui;letter-spacing:-.05
 p{margin:10px 0}header p{font-weight:520;text-shadow:0 1px 3px #102f38}
 .actions{justify-content:start;margin:28px 0 12px}.download{background:#ffdc86;color:#102f38;padding:13px 22px;font-weight:750;box-shadow:0 4px #b97438;border-radius:5px}.download:hover{background:#ffe8af;color:#102f38}
 small{font-size:14px}main{padding:42px 0}section{scroll-margin-top:22px}h2{font-size:26px;line-height:1.3;margin:0 0 18px}h3{font-size:18px;margin:0 0 6px}
-.guide{display:grid;grid-template-columns:1fr 1fr;gap:26px 52px}.note,footer,li span{color:#446168}.note{font-size:14px;margin-top:18px}
-#mods,#share{margin-top:36px;border-top:1px solid #c7d6cf;padding-top:32px}.row h2{margin:0}input{font:inherit;min-width:0;width:min(46%,300px);padding:8px 12px;background:white;color:inherit;border:1px solid #829a92;border-radius:5px}
-ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:0 24px;align-content:start;height:355px;overflow:auto;scrollbar-gutter:stable}
-li{height:88.75px;border-bottom:1px solid #d7e2dc;display:flex;flex-direction:column;justify-content:center}li[hidden]{display:none}li a{font-weight:680}li span{font-size:14px}
+.note,footer,li span{color:#446168}.note{font-size:14px;margin-top:18px}
+#install,#share{margin-top:36px;border-top:1px solid #c7d6cf;padding-top:32px}.row h2{margin:0}input{font:inherit;min-width:0;width:min(46%,300px);padding:8px 12px;background:white;color:inherit;border:1px solid #829a92;border-radius:5px}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:0 24px;align-content:start;height:355px;overflow:auto;scrollbar-gutter:stable}
+li{height:88.75px;position:relative;border-bottom:1px solid #d7e2dc;display:flex;flex-direction:column;justify-content:center}li[hidden]{display:none}li a{font-weight:680;width:fit-content}li:before{content:attr(data-group);color:#49716a;font-size:11px;line-height:1.3}
+@media(max-width:500px){li{height:112px}li span{line-height:1.35}}li span{font-size:14px}
 #share{display:flex;align-items:center;gap:20px}img{width:clamp(92px,17vw,148px);image-rendering:pixelated}
 button{font:inherit;font-weight:650;color:white;background:#185752;padding:9px 12px;border:0;border-radius:4px;width:146px;cursor:pointer}button:hover{background:#102f38}
 footer{flex-wrap:wrap;font-size:14px;padding:24px 0 44px}#status{display:block;min-height:24px}
-@media(max-width:700px){nav,nav div,.row{gap:12px}nav{font-size:14px}nav b{gap:6px}.guide{grid-template-columns:1fr;gap:16px}.intro{padding:32px 0 148px}.hero:before{background:linear-gradient(#102f38ee,#102f38ad 44%,transparent 78%)}.hero>canvas{object-position:80% 50%}.actions{gap:15px;font-size:15px}.download{padding:11px 14px}h2{font-size:21px}#share{gap:12px}header p{font-size:14px}small{font-size:12px}main{padding:30px 0}}
+@media(max-width:700px){nav,nav div,.row{gap:12px}nav{font-size:14px}nav b{gap:6px}.intro{padding:32px 0 148px}.hero:before{background:linear-gradient(#102f38ee,#102f38ad 44%,transparent 78%)}.hero>canvas{object-position:80% 50%}.actions{gap:15px;font-size:15px}.download{padding:11px 14px}h2{font-size:21px}#share{gap:12px}header p{font-size:14px}small{font-size:12px}main{padding:30px 0}}
 
-#packs{margin-bottom:36px;padding-bottom:32px;border-bottom:1px solid #c7d6cf}
+
 #packs h2{margin:0}
 #packs .note{margin:6px 0 16px}
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;counter-reset:priority}
@@ -60,7 +61,7 @@ nav i{background:linear-gradient(#98c76a 15%,#69a158 15% 38%,#93543b 38% 62%,#b6
 nav b{color:#ffdf93}
 .download,button{border-radius:0;box-shadow:inset 3px 3px #ffffff54,inset -3px -4px #0002,0 3px #08272e}
 .download:active,button:active{transform:translateY(2px)}
-#packs .order{margin:0 0 18px;color:#295945;font-weight:600;font-size:14px}
+
 h2:before{content:"";display:inline-block;width:10px;height:10px;margin:0 15px 4px 2px;background:#599375;box-shadow:4px 4px #21534d}
 .packs{row-gap:26px}
 .intro small{display:block;margin-top:18px}
@@ -79,31 +80,109 @@ h2:before{content:"";display:inline-block;width:10px;height:10px;margin:0 15px 4
  .pack div{font-size:13px}
 }
 @media(max-width:370px){nav b{font-size:12px}.pack b{font-size:15px}}
+
+dialog{color:inherit;width:min(1100px,94%);max-width:none;max-height:88dvh;border:3px solid #193b41;background:#f6f9f5;padding:24px;overscroll-behavior:contain}
+dialog::backdrop{background:#071e28b8}
+body:has(dialog[open]){overflow:hidden}
+html{scrollbar-gutter:stable}
+dialog .row button{width:40px;height:40px;padding:0;font-size:24px}
+#tips{max-width:600px}
+button[data-open]{width:auto;color:#116055;padding:0;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:5px;font-size:14px}
+#tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:18px 0 12px}
+#tabs button{background:#e0ebe1;color:#295052;box-shadow:inset 0 -3px #c9d8cd;width:100%;padding:10px 0}
+#tabs button:hover{background:#ccdfcf}
+#tabs button[aria-pressed=true]{background:#195653;color:#fff2c6;box-shadow:inset 0 -4px #103736}
+.spread{display:grid;grid-template-columns:1.8fr 1fr;gap:24px}
+.demo{background:#143840;color:white;padding:5px;align-self:start}
+#stage{position:relative}
+#stage canvas{width:100%;image-rendering:pixelated;display:block}
+#stage button,#choices b{width:32px;height:32px;background:#12343a;color:white;border:2px solid white;box-shadow:0 2px #122c37;padding:0;line-height:26px;text-align:center}
+#stage button{position:absolute;transform:translate(-50%,-50%)}
+#stage button:after{content:"";position:absolute;inset:-6px}
+#stage button[aria-pressed=true],#choices [aria-pressed=true] b,#stage button:hover{background:#ffda7c;color:#1b3535;border-color:#293932;box-shadow:0 0 0 2px white,0 3px #293932}
+#mode{position:absolute;top:0;left:0;background:#112f37df;color:white;padding:2px 7px;font-size:12px}
+.caption{display:flex;align-items:center;gap:8px;padding:6px 10px;height:86px;justify-content:space-between;font-size:15px}
+#compare{flex:none;width:88px;font-size:14px;padding:7px 0;color:#173438;background:#ffdc86}
+.index{display:grid;grid-template-rows:1fr}
+#choices{display:grid;grid-template-rows:repeat(4,1fr);gap:4px}
+#choices button{display:grid;grid-template-columns:36px 1fr;column-gap:14px;align-content:center;align-items:center;text-align:left;background:transparent;color:inherit;box-shadow:inset 0 -1px #d6e2d7;width:100%;padding:8px 14px}
+#choices button:hover{background:#edf1e8}
+#choices button[aria-pressed=true]{background:#e0ebdc;box-shadow:inset 4px 0 #42775b}
+#choices b{grid-row:1;align-self:center}
+#choices span{font-size:18px}
+
+#source{display:block;color:#ffdf93;font-size:14px;width:fit-content;font-weight:650}
+@media(max-width:900px){
+ .spread{grid-template-columns:1.55fr 1fr;gap:12px}
+ #choices button{padding:6px 10px;column-gap:7px}
+ #choices span{font-size:16px}
+
+}
+@media(max-width:760px){
+ #tabs{grid-template-columns:repeat(3,1fr);font-size:14px}
+ .spread{grid-template-columns:1fr}
+ #choices{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,62px)}
+ #choices button{grid-template-columns:22px 1fr;line-height:1.35;padding:6px;column-gap:5px}
+ #choices b{width:21px;height:21px;font-size:12px;line-height:17px}
+ #choices span{font-size:14px}
+
+ .caption{height:104px;font-size:13px;padding:4px 6px;line-height:1.45}
+ #compare{width:76px;font-size:13px}#source{font-size:13px}
+ #stage button{width:26px;height:26px;font-size:14px;line-height:22px}
+ #mode{font-size:10px}
+ dialog{padding:14px}
+ #catalog ul{grid-template-columns:1fr;height:min(355px,45dvh)}
+}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]{animation:appear .18s ease-out}
+ #choices button,#tabs button{transition:background-color .15s,color .15s}
+}
+@keyframes appear{from{opacity:0;translate:0 8px}to{opacity:1;translate:0}}
+.steps{display:flex;gap:8px 36px;flex-wrap:wrap}
+@media(max-width:760px){.steps{flex-direction:column}}
 </style>
-<header><nav class="wrap"><b><i></i>Kihara-Ri 的小屋</b><div><a href="#packs">材质</a><a href="#install">安装</a><a href="#mods">模组</a><a href="#share">分享</a></div></nav>
+<header><nav class="wrap"><b><i></i>Kihara-Ri 的小屋</b><div><a href="#mods">模组</a><a href="#packs" data-open="packs">材质</a><a href="#install">安装</a><a href="#share">分享</a></div></nav>
 <div class="hero"><canvas width="480" height="160" aria-hidden="true"></canvas><div class="wrap intro">
 <a class="release" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">整合包 @version@ · 查看更新 ↗</a>
 <h1 aria-label="Fabric Survival"><canvas width="79" height="9" aria-hidden="true">Fabric Survival</canvas></h1>
 <p>Minecraft Java 版 @minecraft@　·　@jars@ 模组 + @packs@ 资源包</p>
-<p>我用这套配置跑图、搭机器，也给生物添了点表情。</p>
-<div class="actions"><a class="download" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest/download/Fabric-Survival.mrpack">↓ 下载 .mrpack</a><a href="#install">如何安装？</a></div>
-<small>文件 @size@ KB · 安装时另下载约 @mb@ MB　<a href="#tips">兼容说明 ↘</a></small></div></div></header>
+
+<div class="actions"><a class="download" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest/download/Fabric-Survival.mrpack">↓ 下载整合包</a><a href="#install">如何安装？</a></div>
+<small>.mrpack · 联网下载约 @mb@ MB</small></div></div></header>
 <main class="wrap">
-<section id="packs">
-<h2>默认启用的 @packs@ 个资源包</h2>
-<p class="note">左为原版，右为启用后的像素示意。点击查看作者页面。</p>
-<p class="order">优先级从高到低 · 低火和唱片封面需排在红显上方。</p><div class="packs">@previews@</div>
-</section>
-<section id="install"><h2>安装到新实例</h2>
-<div class="guide"><div><h3>macOS / Windows / Linux</h3>打开 <a href="https://prismlauncher.org/download/">Prism Launcher</a>，选择「添加实例 → 导入」，选中整合包。也可以用 <a href="https://modrinth.com/app">Modrinth App</a> 导入。</div><div><h3>Windows · PCL2 <small>（未实测）</small></h3>把下载的 .mrpack 文件直接拖进新版 PCL2 窗口，无需解压。确认安装后，等待下载完成再启动。</div>
+<section id="mods">
+<div class="row"><h2>模组图鉴</h2><button data-open="catalog">搜索全部 @count@ 项</button></div>
+<div id="tabs" role="group" aria-label="游戏场景"></div>
+<div class="spread">
+<div class="demo">
+<div id="stage"><canvas width="200" height="116" aria-hidden="true"></canvas><small id="mode"></small></div>
+<div class="caption"><div><a id="source"></a><span id="effect" aria-live="polite"></span></div><button id="compare">看原版</button></div>
 </div>
-<p class="note">安装时需联网下载。使用 Java 25 和 Fabric Loader @fabric-loader@。含 Iris，光影包需另行下载。<br>已有旧版？请先备份存档，导入新实例后用副本测试。若材质未生效，在「选项 → 资源包」中按<a href="#packs">上方顺序</a>启用。</p></section>
-<section id="mods"><h2>模组与资源包</h2><div class="filters"><select aria-label="按类型筛选"><option value="">全部类型</option>@filters@</select><input type="search" placeholder="搜索名称或功能" aria-label="搜索模组名称或功能"></div>
-<small id="status" role="status">共 @count@ 项，点击名称查看对应版本</small><ul tabindex="0" aria-label="可滚动的模组与资源包">@mods@</ul></section>
-<section id="share"><a href="share.png"><img src="share.png" alt="打开分享页二维码原图"></a><div><h2>和朋友一起玩</h2><p>把这个地址发给朋友，以后更新也用同一个链接。</p><button id="copy">复制分享链接</button> <button id="native">系统分享</button></div></section>
-<section id="tips"><h2>使用提示</h2><p class="note">已在 Mac 上加载 @jars@ 个模组和 @packs@ 个资源包并进入单人世界。红显有少量模型和粒子贴图警告，连接玻璃会让方块图集的 mipmap 层级从 4 降至 3。<a href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">查看 @version@ 测试说明</a></p><p class="note">联机前请确认服务器允许自动放置、破基岩等辅助功能。</p></section>
+<div class="index"><div id="choices"></div></div>
+</div>
+</section>
+<dialog id="packs" aria-labelledby="packTitle">
+<div class="row"><h2 id="packTitle">默认材质 · @packs@ 个</h2><button aria-label="关闭">×</button></div>
+<p class="note">原版与启用后示意 · 优先级从高到低</p>
+<div class="packs">@previews@</div>
+</dialog>
+
+<dialog id="catalog" aria-labelledby="listTitle"><div class="row"><h2 id="listTitle">全部模组与材质</h2><button aria-label="关闭">×</button></div>
+<div class="filters"><select aria-label="按类型筛选"><option value="">全部类型</option>@filters@</select><input type="search" placeholder="搜名称或功能" aria-label="搜索模组名称或功能"></div>
+<small id="status" role="status">共 @count@ 项</small><ul tabindex="0" aria-label="可滚动的模组与资源包">@mods@</ul></dialog>
+<section id="install"><h2>导入整合包</h2>
+<div class="steps"><span>① 打开 <a href="https://prismlauncher.org/download/">Prism Launcher ↗</a></span><span>② 添加实例 → 导入</span><span>③ 选择下载的 .mrpack</span></div>
+<p class="note">Java 25 · Fabric @fabric-loader@ · 光影包另下　<button data-open="tips">PCL2 与兼容说明 ↗</button></p></section>
+<dialog id="tips" aria-labelledby="notesTitle"><div class="row"><h2 id="notesTitle">安装与兼容说明</h2><button aria-label="关闭">×</button></div>
+<p>Windows 上可将 .mrpack 拖进新版 PCL2，无需解压。此方式尚未实测。</p>
+<p>先备份旧存档，在新实例中用副本测试。也可用 <a href="https://modrinth.com/app">Modrinth App</a> 导入。</p>
+<p>材质没生效？打开「选项 → 资源包」，把低火和唱片封面放在红显上方。<button data-open="packs">查看顺序 ↗</button></p>
+<p>已含 Iris，光影包请自行下载。联机前请确认服务器允许自动放置、破基岩等辅助功能。</p>
+<p>Mac 单人世界已测试。红显有模型和粒子贴图警告，连接玻璃使 mipmap 层级从 4 降至 3。<a href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">测试记录 ↗</a></p></dialog>
+<section id="share"><a href="share.png"><img src="share.png" alt="打开分享页二维码原图"></a><div><h2>和朋友一起玩</h2><button id="copy">复制分享链接</button> <button id="native">系统分享</button></div></section>
 </main><footer class="wrap"><span>玩家自制整合包，与 Mojang 和 Microsoft 无隶属关系。</span><a href="https://github.com/Kihara-Ri/Fabric-Survival">GitHub 项目</a></footer>
-<script src="forest.js"></script><script src="gallery.js"></script><script>
+<script src="forest.js"></script><script src="gallery.js"></script>
+<script type="application/json" id="data">@scenes@</script><script src="scenes.js"></script><script>
 const list=document.querySelector('ul'), field=document.querySelector('input'), btn=document.querySelector('#copy')
 const group=document.querySelector('select')
 const statusLine=document.querySelector('#status')
@@ -128,12 +207,29 @@ field.oninput=group.onchange=()=>{
  const query=field.value.trim().toLowerCase()
  results=[]
  for(const item of list.children){
-  item.hidden=(group.value && item.dataset.group!==group.value) || !item.textContent.toLowerCase().includes(query)
+  item.hidden=(group.value && item.dataset.group!==group.value) || !(item.textContent+' '+item.dataset.group+' '+item.dataset.keywords).toLowerCase().includes(query)
   if(!item.hidden)results.push(item)
  }
  list.scrollTop=0
  showRange()
 }
+function openPanel(id){
+ const dialog=document.getElementById(id)
+ dialog.showModal()
+ dialog.scrollTop=0
+ if(id==='catalog'){field.focus();showRange()}
+}
+document.querySelectorAll('[data-open]').forEach(link=>{
+ link.onclick=e=>{e.preventDefault();openPanel(link.dataset.open)}
+})
+document.querySelectorAll('dialog').forEach(panel=>{
+ panel.querySelector('.row button').onclick=()=>panel.close()
+ panel.onclick=e=>{
+  const r=panel.getBoundingClientRect()
+  if(e.target===panel&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))panel.close()
+ }
+})
+if(['#packs','#tips'].includes(location.hash))openPanel(location.hash.slice(1))
 const url='https://kihara-ri.github.io/Fabric-Survival/'
 const nativeShare=document.querySelector('#native')
 if(navigator.share){

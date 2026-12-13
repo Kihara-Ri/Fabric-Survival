@@ -16,7 +16,11 @@ for line in Path('groups.txt').read_text().splitlines():
         categories[ident] = label
 captions = {'8xarMRgl':'玻璃连成一片', '50dA9Sha':'眨眼表情', 'dMP1Fvla':'低火', 'zROZDtXv':'唱片封面',
             '4ueVo9s5':'信号强度', 'WSIGi3v5':'小盾牌'}
+keywords = {'smUP7V3r':'耐久','bEpr0Arc':'投影','uXXizFIs':'内存','gvQqBUqZ':'性能',
+                'JygyCSA4':'批量','4I1XuqiY':'EMF','BVzZfTc1':'ETF','yBW8D80W':'动态照明',
+                'nvQzSEkH':'识别 实体','mOgUt4GM':'配置','AANobbMI':'钠','iZ10HXDj':'FPS'}
 previews = []
+projects = {}
 rows = {}
 resources = []
 paths = set()
@@ -37,7 +41,9 @@ for f in pack['files']:
     name, info = html.escape(catalog[project]).split('|')
     url = f'https://modrinth.com/{kind}/{project}'
     label = '资源包' if kind == 'resourcepack' else categories[project]
-    rows[project] = f'<li data-group="{label}"><a href="{url}/version/{version}">{name}</a><span>{info}</span></li>'
+    projects[project] = (name,url)
+    key = keywords.get(project,'')
+    rows[project] = f'<li data-keywords="{key}" data-group="{label}"><a href="{url}/version/{version}">{name}</a><span>{info}</span></li>'
     if kind == 'resourcepack':
         previews.append(f'<a class="pack" data-caption="{captions[project]}" href="{url}"><svg aria-hidden="true"><use href="icons.svg#{project}"/></svg><div><b>{name}</b><br>{info}</div><canvas width="162" height="50" data-id="{project}" aria-hidden="true"></canvas></a>')
 assert rows and pack['formatVersion']==1 and pack['game']=='minecraft'
@@ -53,14 +59,25 @@ with zipfile.ZipFile(archive) as z:
     assert not z.testzip() and json.loads(z.read('modrinth.index.json')) == pack
 digest = hashlib.sha256(archive.read_bytes()).hexdigest()
 (out/'SHA256SUMS').write_text(f'{digest}  {archive.name}\n')
+scenes = []
+for block in Path('scenes.txt').read_text().strip().split('\n\n'):
+    title,*entries = block.splitlines()
+    points = []
+    for entry in entries:
+        coords,heading,detail = entry.split('|')
+        ident,x,y = coords.split()
+        name,url = projects[ident]
+        points.append(dict(x=int(x),y=int(y),name=html.unescape(name),url=url,heading=heading,detail=detail))
+    scenes.append(dict(title=title,points=points))
+assert len(scenes)==6 and all(len(scene["points"])==4 for scene in scenes)
 filters = ''.join(f'<option>{label}</option>' for label in ['资源包', *dict.fromkeys(categories.values())])
 page = Path('page.html').read_text()
-for key,val in {**pack['dependencies'],'count':len(rows),'jars':len(rows)-len(resources),'packs':len(resources),'mods':''.join(rows.values()),
-                'filters':filters,'previews':''.join(reversed(previews)),
+for key,val in {**pack['dependencies'],'count':len(rows),'jars':len(rows)-len(resources),'packs':len(resources),'mods':''.join(rows[i] for i in dict.fromkeys([*categories,*reversed(projects)]) if i in rows),
+                'scenes':json.dumps(scenes,ensure_ascii=False).replace('<',r'\u003c'),'filters':filters,'previews':''.join(reversed(previews)),
                 'mb':round(sum(f['fileSize'] for f in pack['files'])/1e6),
                 'version':pack['versionId'],'size':round(archive.stat().st_size/1024,1)}.items():
     page = page.replace('@'+key+'@',str(val))
 (site/'index.html').write_text(page)
-for asset in ('share.png','share-cover.png','forest.js','gallery.js','icons.svg'):
+for asset in ('share.png','share-cover.png','forest.js','scenes.js','gallery.js','icons.svg'):
     shutil.copy(asset,site)
 print(pack['versionId'], len(rows), digest)

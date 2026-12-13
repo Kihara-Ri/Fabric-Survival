@@ -1,60 +1,60 @@
-gvQqBUqZ Lithium|优化生物 AI 和游戏逻辑
-NcUtCpym Xaero’s World Map|世界地图，查看已探索的区域
-G4udXdNu Bedrock Miner|辅助破除基岩
-eUw8l2Vi ModMenu Badges Lib|模组菜单徽章支持
-AANobbMI Sodium|优化区块渲染
-JygyCSA4 Item Scroller|批量合成、搬运和交易
-bEpr0Arc Litematica|投影蓝图与建筑材料清单
-t5wuYk45 Tweakeroo|精准放置、自由视角等操作辅助
-uXXizFIs FerriteCore|减少游戏内存占用
-Ha28R6CL Fabric Language Kotlin|Kotlin 模组运行支持
-8shC1gFX BetterF3|自定义调试信息
+gvQqBUqZ Lithium|动物很多时，优化生物 AI 和游戏逻辑
+NcUtCpym Xaero’s World Map|打开世界地图，回看探索过的河流和村庄
+G4udXdNu Bedrock Miner|辅助破除基岩，联机前先确认服规
+eUw8l2Vi ModMenu Badges Lib|给模组菜单提供徽章显示
+AANobbMI Sodium|跑图时优化新区块的画面渲染
+JygyCSA4 Item Scroller|用滚轮成批搬运、合成物品或交易
+bEpr0Arc Litematica|把建筑蓝图投影到地上，照材料清单备料
+t5wuYk45 Tweakeroo|用自由视角查屋顶，精准放置方块
+uXXizFIs FerriteCore|让方块状态等数据少占一些内存
+Ha28R6CL Fabric Language Kotlin|让用 Kotlin 编写的模组能运行
+8shC1gFX BetterF3|把调试画面里的坐标和性能信息分组
 GBeCx05I TweakerMore|扩展客户端操作辅助（测试版）
-onSQdWhM libIPN|背包管理界面支持
-1bokaNcj Xaero’s Minimap|小地图与路标
-1IjD5062 Continuity|连接纹理资源包支持
-O7RBXm3n Inventory Profiles Next|整理背包、锁定槽位和补充物品
-EsAfCjCV AppleSkin|显示食物恢复量与饱和度
-YL57xq9U Iris|加载光影包
-3llatzyE Litematica Printer|按投影自动放置方块
-sVgW22C3 Early Elytra|添加鞘翅合成配方
-2M01OLQq Shulker Box Tooltip|悬停预览潜影盒
-UMxybHE8 MiniHUD|显示坐标、光照和区块边界
-iZ10HXDj FPS Reducer|降低挂机时的资源占用
-nvQzSEkH Jade|识别准星指向的方块与实体
-P7dR8mSH Fabric API|模组通用接口
-5ZwdcRci ImmediatelyFast|优化界面、粒子与实体渲染
-NNAgCjsB Entity Culling|跳过被遮挡的实体渲染
-mOgUt4GM Mod Menu|浏览模组与打开配置
-GcWjdA9I MaLiLib|投影和生电工具前置
-9s6osm5g Cloth Config|模组配置界面支持
+onSQdWhM libIPN|为背包整理提供界面组件
+1bokaNcj Xaero’s Minimap|在小地图上标记回家的路
+1IjD5062 Continuity|让相邻的玻璃等方块能用连接纹理
+O7RBXm3n Inventory Profiles Next|整理背包、锁定槽位，方块用完自动补
+EsAfCjCV AppleSkin|吃之前先看能恢复多少饥饿值和饱和度
+YL57xq9U Iris|装好光影包后，在这里选择和切换
+3llatzyE Litematica Printer|拿齐材料，沿建筑投影自动放置方块
+sVgW22C3 Early Elytra|新增鞘翅合成配方
+2M01OLQq Shulker Box Tooltip|鼠标停在潜影盒上就能预览内容
+UMxybHE8 MiniHUD|检查光照、坐标和区块边界
+iZ10HXDj FPS Reducer|挂机时限制帧率，减少资源占用
+nvQzSEkH Jade|准星指向方块或生物就能看到名字
+P7dR8mSH Fabric API|为多个 Fabric 模组提供通用接口
+5ZwdcRci ImmediatelyFast|优化背包界面、粒子和实体的绘制
+NNAgCjsB Entity Culling|墙后看不见的生物可以跳过绘制
+mOgUt4GM Mod Menu|从模组列表直接打开各自的设置
+GcWjdA9I MaLiLib|为建筑投影和生电工具提供基础功能
+9s6osm5g Cloth Config|为模组提供设置界面
 GaJJVZl4 AutoFish|自动钓鱼
-4I1XuqiY Entity Model Features|自定义生物模型与动作支持
-BVzZfTc1 Entity Texture Features|自定义生物纹理支持
-MPCX6s5C Not Enough Animations|丰富第三人称玩家动作
-WhbRG4iK Falling Leaves|树叶随风飘落
-rcTfTZr3 Presence Footsteps|按地面材质变化的脚步声
-fM515JnW AmbientSounds|森林、洞穴等环境音效
-kYuIpRLv Wavey Capes|披风随移动自然摆动
-rI0hvYcd Visuality|水晶闪光和生物粒子细节
-gPCdW0Wr Make Bubbles Pop|气泡上浮与破裂效果
-OsZiaDHq CreativeCore|环境音效模组前置
-50dA9Sha Fresh Animations|生物动作与表情资源包，默认启用
-xv94TkTM Controlling|搜索快捷键并筛查按键冲突
-yBW8D80W LambDynamicLights|手持火把等物品时动态照明
-n6PXGAoM Better Statistics Screen|搜索、分类和排序生存统计
-pJogNFap Paginated Advancements|扩大进度界面，分页浏览成就
-uLbm7CG6 Language Reload|快速切换语言并设置备用语言
-kqJFAPU9 Better Mount HUD|改善骑乘时的状态栏
-m5T5xmUy BetterGrassify|改善草方块侧面纹理衔接
-smUP7V3r Durability Tooltip|在物品提示中查看剩余耐久
-w7ThoJFB Zoomify|平滑缩放视野，调节观察倍率
-5srFLIaK Better Clouds|立体云层与天空细节
-m0oRwcZx Camera Overhaul|行走、转向与飞行的镜头晃动
-fuuu3xnx Searchables|为按键设置提供搜索支持
-Eldc1g37 TCDCommons API|统计界面前置
-1eAoo2KR YetAnotherConfigLib|云层与缩放的配置界面前置
-LN9BxssP SuperMartijn642’s Config Lib|耐久提示配置前置
+4I1XuqiY Entity Model Features|让生物能使用自定义模型和动作
+BVzZfTc1 Entity Texture Features|让生物能使用不同的外观纹理
+MPCX6s5C Not Enough Animations|切换到第三人称，看角色抬手吃东西
+WhbRG4iK Falling Leaves|穿过树林时能看到树叶飘落
+rcTfTZr3 Presence Footsteps|从石路走到草地，脚步声跟着变
+fM515JnW AmbientSounds|听到森林和洞穴各自的环境声
+kYuIpRLv Wavey Capes|跑起来时披风会随身体摆动
+rI0hvYcd Visuality|靠近水晶能看到闪光粒子
+gPCdW0Wr Make Bubbles Pop|水下的气泡升到水面会破裂
+OsZiaDHq CreativeCore|为环境音效等模组提供基础功能
+50dA9Sha Fresh Animations|观察狐狸眨眼等生物表情和动作
+xv94TkTM Controlling|按名称搜快捷键，找出哪些按键冲突
+yBW8D80W LambDynamicLights|手持火把照亮前路，不用插在地上
+n6PXGAoM Better Statistics Screen|搜索和排序统计，看看挖过多少矿
+pJogNFap Paginated Advancements|翻页查找还没完成的进度
+uLbm7CG6 Language Reload|快速换语言，缺少翻译时显示备用语言
+kqJFAPU9 Better Mount HUD|骑马时也能看到自己的饥饿值
+m5T5xmUy BetterGrassify|让斜坡上的草色延伸到方块侧面
+smUP7V3r Durability Tooltip|指向工具，检查还能用多少次
+w7ThoJFB Zoomify|拉近视野，看清远处的建筑
+5srFLIaK Better Clouds|抬头能看见有厚度的立体云层
+m0oRwcZx Camera Overhaul|走路、转弯和飞行时镜头会随之晃动
+fuuu3xnx Searchables|为快捷键设置提供搜索功能
+Eldc1g37 TCDCommons API|为新版统计界面提供基础功能
+1eAoo2KR YetAnotherConfigLib|为云层和缩放等模组提供设置界面
+LN9BxssP SuperMartijn642’s Config Lib|为工具耐久提示提供设置界面
 4ueVo9s5 XeKr 红石显示|红石信号强度、机械方向与方块状态
 8xarMRgl Clear Glass|配合 Continuity 连接玻璃纹理
 zROZDtXv Music Discs With Covers|用专辑封面区分唱片
