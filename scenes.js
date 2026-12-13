@@ -191,6 +191,7 @@ function render(){
  const point=points[pick]
  document.querySelector('#effect').textContent=original?'原版视角':point.detail
  source.href=point.url;source.textContent=point.name+' ↗';source.hidden=original;source.style.display=original?'none':'block'
+ window.dispatchEvent(new Event('scenechange'))
  clearTimeout(timer)
  const draw=phase=>{
   g.clearRect(0,0,200,116)

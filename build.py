@@ -59,6 +59,10 @@ with zipfile.ZipFile(archive) as z:
     assert not z.testzip() and json.loads(z.read('modrinth.index.json')) == pack
 digest = hashlib.sha256(archive.read_bytes()).hexdigest()
 (out/'SHA256SUMS').write_text(f'{digest}  {archive.name}\n')
+bindings=json.loads(Path("keys.json").read_text())
+assert len(bindings)==len(set(row[2] for row in bindings))
+editor = dict(keys=bindings,pack=pack,options=options)
+(site/"controls.json").write_text(json.dumps(editor,ensure_ascii=False,separators=(',',':')))
 scenes = []
 for block in Path('scenes.txt').read_text().strip().split('\n\n'):
     title,*entries = block.splitlines()
@@ -78,6 +82,6 @@ for key,val in {**pack['dependencies'],'count':len(rows),'jars':len(rows)-len(re
                 'version':pack['versionId'],'size':round(archive.stat().st_size/1024,1)}.items():
     page = page.replace('@'+key+'@',str(val))
 (site/'index.html').write_text(page)
-for asset in ('share.png','share-cover.png','forest.js','scenes.js','gallery.js','icons.svg'):
+for asset in ('share.png','share-cover.png','forest.js','scenes.js','gallery.js','controls.js','controls.css','icons.svg'):
     shutil.copy(asset,site)
 print(pack['versionId'], len(rows), digest)

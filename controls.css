@@ -1,0 +1,53 @@
+.atlas h2{margin-right:auto}
+#keysOpen{width:auto;padding:6px 14px;font-size:15px}
+#source{display:inline-block!important}
+.caption:has(#source[hidden]) #source{display:none!important}
+#shortcut{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;font-size:13px;padding:1px 7px;margin-left:7px;width:auto;color:#fff3c9;background:#355961;box-shadow:inset 0 -2px #0b262d}
+#shortcut[data-alert=true]{color:#ffdc86}
+#effect{display:block}
+#keys{max-width:820px}
+#changeKey{max-width:480px}
+#keys small,#keyNote,#checkKey{color:#486366;font-size:13px}
+#keys small{display:block;margin-top:12px}
+#keyNote{height:46px;line-height:20px;padding-top:5px}
+#keyTabs,.keyActions{display:flex;gap:6px;align-items:center}
+#keyTabs button,.keyActions button{flex:auto;font-size:14px;width:auto;white-space:nowrap;padding:8px;color:#153e40;background:#dfebe2;box-shadow:inset 0 -3px #c4d5cd}
+#keyTabs button:hover,.keyActions button:hover{background:#c7dbd0}
+#keyTabs button[aria-pressed=true],#saveKey,#exportPack{background:#195653;color:white;box-shadow:inset 0 -3px #103736}
+#keyList{height:clamp(190px,42dvh,430px);overflow:auto;overscroll-behavior:contain;background:#eef3ed;scrollbar-gutter:stable}
+#keyList button{display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(82px,29%);gap:2px 10px;align-items:center;border-bottom:1px solid #d6e1d9;box-shadow:none;background:transparent;color:inherit;text-align:left;min-height:74px;overflow-wrap:anywhere}
+#keyList button:hover,#keyList button:focus-visible{background:#dbe9dc;outline-offset:-3px}
+#keyList .collision{background:#fff0d9;border-left:4px solid #bd622b}
+#keyList span{font-size:13px;color:#4c6668;font-weight:500}
+#keyList em{font-size:13px;color:#923714;grid-column:1/-1;font-style:normal;font-weight:500}
+#keyList kbd{grid-column:2;grid-row:1/3;justify-self:end;background:#193e42;color:#fff4cc;font:600 14px/1.5 monospace;padding:4px 8px;text-align:center;box-shadow:0 3px #09232d}
+#keyList .changed kbd{background:#2b7653}
+.keyActions{margin-top:12px}
+#actionLabel{height:72px;display:flex;align-items:center;overflow-wrap:anywhere}
+#recordHint{display:block;font-size:13px;height:46px;color:#486366}
+#capture{width:100%;font:600 18px monospace;height:76px;overflow-wrap:anywhere;background:#143840;color:#ffdc86}
+#capture:focus{outline:3px solid #e2a152;outline-offset:2px}
+#pickKey{width:45%;font-size:14px}
+#checkKey{margin-top:10px;height:96px;overflow:auto;white-space:pre-line}
+#checkKey[data-alert=true]{color:#923714}
+@media(max-width:540px){
+ .atlas{gap:7px}
+ .atlas h2{font-size:18px}
+ .atlas h2:before{display:none}
+ #keysOpen,.atlas button[data-open]{font-size:13px}
+ #keysOpen{padding:7px}
+ .caption{height:124px}
+ #shortcut{margin-left:0;display:block}
+ #shortcut[hidden]{display:none}
+ #keyTabs,.keyActions{gap:3px}
+ #keyTabs button,.keyActions button{font-size:12px;padding:10px 3px}
+ #keyList button{padding:8px;font-size:14px}
+ #keyList kbd,#keyList span,#keyList em,#keys small,#keyNote{font-size:12px}
+ #keys input,#keyMod{padding:8px 4px;font-size:14px}
+ #keyMod{max-width:38%}
+}
+.caption>div{min-width:0}
+
+.catalogKeys{position:absolute;right:2px;top:3px;color:#165954;background:transparent;width:auto;padding:1px 6px;font-size:12px;box-shadow:none;text-decoration:underline;text-underline-offset:2px}
+.catalogKeys:hover{color:white}
+#catalog li:has(.catalogKeys) a{max-width:calc(100% - 56px);line-height:1.35}
