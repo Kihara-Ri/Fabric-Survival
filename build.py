@@ -14,8 +14,8 @@ for line in Path('groups.txt').read_text().splitlines():
     for ident in ids:
         assert ident not in categories
         categories[ident] = label
-captions = {'8xarMRgl':'玻璃连成一片', '50dA9Sha':'眨眼表情', 'dMP1Fvla':'低火', 'zROZDtXv':'唱片封面',
-            '4ueVo9s5':'信号强度', 'WSIGi3v5':'小盾牌'}
+captions = {'8xarMRgl':'玻璃连成一片', '50dA9Sha':'生物眨眼', 'dMP1Fvla':'低火', 'zROZDtXv':'唱片封面',
+            '4ueVo9s5':'信号强度', 'WSIGi3v5':'盾牌与图腾缩小'}
 keywords = {'smUP7V3r':'耐久','bEpr0Arc':'投影','uXXizFIs':'内存','gvQqBUqZ':'性能',
                 'JygyCSA4':'批量','4I1XuqiY':'EMF','BVzZfTc1':'ETF','yBW8D80W':'动态照明',
                 'nvQzSEkH':'识别 实体','mOgUt4GM':'配置','AANobbMI':'钠','iZ10HXDj':'FPS'}

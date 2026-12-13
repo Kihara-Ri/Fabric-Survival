@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kihara-Ri 的 Fabric Survival · Minecraft @minecraft@ 生电生存整合包</title>
+<title>原版生存+ · Minecraft @minecraft@ Fabric 整合包 | Kihara-Ri 的生存工坊</title>
 <meta name="description" content="@jars@ 个模组和 @packs@ 个资源包，含地图、建筑投影、红显和生物动画。下载 Fabric Survival，和朋友一起玩 Minecraft Java @minecraft@。">
-<meta property="og:title" content="Kihara-Ri 的 Fabric Survival · Minecraft @minecraft@">
+<meta property="og:title" content="原版生存+ · Kihara-Ri 的 Minecraft @minecraft@ 整合包">
 <meta property="og:description" content="@jars@ 个模组，@packs@ 个默认启用的资源包。查看材质对比、下载和安装指南。">
-<meta property="og:image" content="https://kihara-ri.github.io/Fabric-Survival/share-cover.png">
+<meta property="og:image" content="https://kihara-ri.github.io/Fabric-Survival/share-cover.png?v=2">
 <meta property="og:url" content="https://kihara-ri.github.io/Fabric-Survival/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@ p{margin:10px 0}header p{font-weight:520;text-shadow:0 1px 3px #102f38}
 .actions{justify-content:start;margin:28px 0 12px}.download{background:#ffdc86;color:#102f38;padding:13px 22px;font-weight:750;box-shadow:0 4px #b97438;border-radius:5px}.download:hover{background:#ffe8af;color:#102f38}
 small{font-size:14px}main{padding:42px 0}section{scroll-margin-top:22px}h2{font-size:26px;line-height:1.3;margin:0 0 18px}h3{font-size:18px;margin:0 0 6px}
 .note,footer,li span{color:#446168}.note{font-size:14px;margin-top:18px}
-#install,#share{margin-top:36px;border-top:1px solid #c7d6cf;padding-top:32px}.row h2{margin:0}input{font:inherit;min-width:0;width:min(46%,300px);padding:8px 12px;background:white;color:inherit;border:1px solid #829a92;border-radius:5px}
+#packs,#install,#share{margin-top:36px;border-top:1px solid #c7d6cf;padding-top:32px}.row h2{margin:0}input{font:inherit;min-width:0;width:min(46%,300px);padding:8px 12px;background:white;color:inherit;border:1px solid #829a92;border-radius:5px}
 ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:0 24px;align-content:start;height:355px;overflow:auto;scrollbar-gutter:stable}
 li{height:88.75px;position:relative;border-bottom:1px solid #d7e2dc;display:flex;flex-direction:column;justify-content:center}li[hidden]{display:none}li a{font-weight:680;width:fit-content}li:before{content:attr(data-group);color:#49716a;font-size:11px;line-height:1.3}
 @media(max-width:500px){li{height:112px}li span{line-height:1.35}}li span{font-size:14px}
@@ -55,7 +55,7 @@ select:focus-visible{outline:3px solid #d66b2b;outline-offset:3px}
 @media(max-width:700px){.packs{grid-template-columns:repeat(auto-fit,minmax(min(100%,286px),1fr));gap:14px}.pack svg{width:50px;height:50px}.release{font-size:13px}.intro{padding-bottom:136px}nav b{font-size:13px}nav div{gap:10px}h1{font-size:clamp(34px,10vw,48px)}#status{font-size:13px}}
 @media(max-width:370px){nav i{display:none}nav div{gap:7px}nav{font-size:13px}input{padding:8px}select{padding:8px 2px}}
 
-h1{margin:0 0 20px;width:min(47vw,565px);font-size:0}
+h1{margin:0 0 20px;width:min(42vw,480px);font-size:0}
 h1 canvas{width:100%;display:block;image-rendering:pixelated;filter:drop-shadow(0 4px #102f38)}
 nav i{background:linear-gradient(#98c76a 15%,#69a158 15% 38%,#93543b 38% 62%,#b67345 62% 80%,#77402f 80%);box-shadow:inset -6px 0 #0002,0 2px #061e25}
 nav b{color:#ffdf93}
@@ -69,7 +69,7 @@ h2:before{content:"";display:inline-block;width:10px;height:10px;margin:0 15px 4
 #share{padding-bottom:20px}
 #native{display:none}
 @media(max-width:700px){
- h1{width:min(90vw,425px)}
+ h1{width:min(80vw,380px)}
  .hero>canvas{height:300px;top:auto;object-position:78% 55%}
  .hero:before{background:linear-gradient(#102f38 calc(100% - 301px),#102f38e6 calc(100% - 205px),transparent calc(100% - 145px))}
  .intro{padding:20px 0 195px}
@@ -140,12 +140,15 @@ button[data-open]{width:auto;color:#116055;padding:0;background:none;box-shadow:
 @keyframes appear{from{opacity:0;translate:0 8px}to{opacity:1;translate:0}}
 .steps{display:flex;gap:8px 36px;flex-wrap:wrap}
 @media(max-width:760px){.steps{flex-direction:column}}
+header p a{text-decoration:underline;text-decoration-color:#ffdf93}
+#packs strong{color:#326759;font-size:14px}
+@media(max-width:370px){nav b{font-size:12px}header p{font-size:12px}}
 </style><link rel="stylesheet" href="controls.css">
-<header><nav class="wrap"><b><i></i>Kihara-Ri 的小屋</b><div><a href="#mods">模组</a><a href="#packs" data-open="packs">材质</a><a href="#install">安装</a><a href="#share">分享</a></div></nav>
+<header><nav class="wrap"><b><i></i>Kihara-Ri 的生存工坊</b><div><a href="#mods">模组</a><a href="#packs">材质</a><a href="#install">安装</a><a href="#share">分享</a></div></nav>
 <div class="hero"><canvas width="480" height="160" aria-hidden="true"></canvas><div class="wrap intro">
-<a class="release" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">整合包 @version@ · 查看更新 ↗</a>
-<h1 aria-label="Fabric Survival"><canvas width="79" height="9" aria-hidden="true">Fabric Survival</canvas></h1>
-<p>Minecraft Java 版 @minecraft@　·　@jars@ 模组 + @packs@ 资源包</p>
+<a class="release" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">Fabric Survival @version@ · 查看更新 ↗</a>
+<h1 aria-label="原版生存+"><canvas width="97" height="20" aria-hidden="true">原版生存+</canvas></h1>
+<p>Minecraft Java 版 @minecraft@ · @jars@ 模组 + <a href="#packs">@packs@ 材质包</a></p>
 
 <div class="actions"><a class="download" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest/download/Fabric-Survival.mrpack">↓ 下载整合包</a><a href="#install">如何安装？</a></div>
 <small>.mrpack · 联网下载约 @mb@ MB</small></div></div></header>
@@ -161,11 +164,11 @@ button[data-open]{width:auto;color:#116055;padding:0;background:none;box-shadow:
 <div class="index"><div id="choices"></div></div>
 </div>
 </section>
-<dialog id="packs" aria-labelledby="packTitle">
-<div class="row"><h2 id="packTitle">默认材质 · @packs@ 个</h2><button aria-label="关闭">×</button></div>
-<p class="note">原版与启用后示意 · 优先级从高到低</p>
+<section id="packs" aria-labelledby="packTitle">
+<div class="row"><h2 id="packTitle">材质包图鉴</h2><strong>@packs@ 个默认启用</strong></div>
+<p class="note">左为原版，右为启用后示意 · 按优先级从高到低排列</p>
 <div class="packs">@previews@</div>
-</dialog>
+</section>
 
 <dialog id="catalog" aria-labelledby="listTitle"><div class="row"><h2 id="listTitle">全部模组与材质</h2><button aria-label="关闭">×</button></div>
 <div class="filters"><select aria-label="按类型筛选"><option value="">全部类型</option>@filters@</select><input type="search" placeholder="搜名称或功能" aria-label="搜索模组名称或功能"></div>
@@ -182,7 +185,7 @@ button[data-open]{width:auto;color:#116055;padding:0;background:none;box-shadow:
 <dialog id="tips" aria-labelledby="notesTitle"><div class="row"><h2 id="notesTitle">安装与兼容说明</h2><button aria-label="关闭">×</button></div>
 <p>Windows 上可将 .mrpack 拖进新版 PCL2，无需解压。此方式尚未实测。</p>
 <p>先备份旧存档，在新实例中用副本测试。也可用 <a href="https://modrinth.com/app">Modrinth App</a> 导入。</p>
-<p>材质没生效？打开「选项 → 资源包」，把低火和唱片封面放在红显上方。<button data-open="packs">查看顺序 ↗</button></p>
+<p>材质没生效？打开「选项 → 资源包」，把低火和唱片封面放在红显上方。<a href="#packs">查看顺序 ↑</a></p>
 <p>已含 Iris，光影包请自行下载。联机前请确认服务器允许自动放置、破基岩等辅助功能。</p>
 <p>Mac 单人世界已测试。红显有模型和粒子贴图警告，连接玻璃使 mipmap 层级从 4 降至 3。<a href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">测试记录 ↗</a></p></dialog>
 <section id="share"><a href="share.png"><img src="share.png" alt="打开分享页二维码原图"></a><div><h2>和朋友一起玩</h2><button id="copy">复制分享链接</button> <button id="native">系统分享</button></div></section>
@@ -210,7 +213,7 @@ button[data-open]{width:auto;color:#116055;padding:0;background:none;box-shadow:
 <textarea readonly aria-label="安装提示词全文"></textarea>
 </dialog>
 </main><footer class="wrap"><span>玩家自制整合包，与 Mojang 和 Microsoft 无隶属关系。</span><a href="https://github.com/Kihara-Ri/Fabric-Survival">GitHub 项目</a></footer>
-<script src="forest.js"></script><script src="gallery.js"></script>
+<script src="forest.js"></script><script src="gallery.js?v=2"></script>
 <script type="application/json" id="data">@scenes@</script><script src="scenes.js"></script><script src="controls.js" defer></script><script>
 const list=document.querySelector('ul'), field=document.querySelector('input'), btn=document.querySelector('#copy')
 const group=document.querySelector('select')
@@ -258,7 +261,8 @@ document.querySelectorAll('dialog').forEach(panel=>{
   if(e.target===panel&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))panel.close()
  }
 })
-if(['#packs','#tips'].includes(location.hash))openPanel(location.hash.slice(1))
+document.querySelector('#tips a[href="#packs"]').onclick=()=>document.getElementById('tips').close()
+if(location.hash==='#tips')openPanel('tips')
 const url='https://kihara-ri.github.io/Fabric-Survival/'
 const nativeShare=document.querySelector('#native')
 if(navigator.share){
