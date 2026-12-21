@@ -15,7 +15,7 @@ onSQdWhM libIPN|为背包整理提供界面组件
 1IjD5062 Continuity|让相邻的玻璃等方块能用连接纹理
 O7RBXm3n Inventory Profiles Next|整理背包、锁定槽位，方块用完自动补
 EsAfCjCV AppleSkin|吃之前先看能恢复多少饥饿值和饱和度
-YL57xq9U Iris|装好光影包后，在这里选择和切换
+YL57xq9U Iris|默认按 K 开关光影，按 I 选择光影包
 3llatzyE Litematica Printer|拿齐材料，沿建筑投影自动放置方块
 sVgW22C3 Early Elytra|新增鞘翅合成配方
 2M01OLQq Shulker Box Tooltip|鼠标停在潜影盒上就能预览内容
@@ -61,3 +61,4 @@ zROZDtXv Music Discs With Covers|用专辑封面区分唱片
 dMP1Fvla Low Fire|低火，减少着火时的火焰遮挡
 WSIGi3v5 Smaller Totem & Shield|缩小并下移盾牌和不死图腾
 eXts2L7r Text Placeholder API|为模组提供动态文本和占位符支持
+HVnmMxH1 Complementary Reimagined|默认开启，改善光照、阴影、水面和天空

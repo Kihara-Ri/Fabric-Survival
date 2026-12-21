@@ -1,9 +1,9 @@
 {
   "formatVersion": 1,
   "game": "minecraft",
-  "versionId": "26.4-1",
+  "versionId": "26.4-2",
   "name": "Fabric Survival",
-  "summary": "Minecraft Java 26.4 | 49 mods and libraries, 6 resource packs",
+  "summary": "Minecraft Java 26.4 | 49 mods and libraries, 6 resource packs, Complementary Reimagined r5.10.1",
   "dependencies": {
     "minecraft": "26.4",
     "fabric-loader": "0.20.1"
@@ -829,6 +829,21 @@
         "https://cdn.modrinth.com/data/4ueVo9s5/versions/gNtjiVyH/XK%20redstone%20display%2026.3.0.zip"
       ],
       "fileSize": 1407696,
+      "env": {
+        "client": "required",
+        "server": "unsupported"
+      }
+    },
+    {
+      "path": "shaderpacks/ComplementaryReimagined_r5.10.1.zip",
+      "hashes": {
+        "sha512": "0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e",
+        "sha1": "7fc947d1e7032616e39d6adf8a7c5e6fc171b807"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip"
+      ],
+      "fileSize": 567666,
       "env": {
         "client": "required",
         "server": "unsupported"

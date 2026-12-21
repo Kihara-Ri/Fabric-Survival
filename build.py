@@ -1,7 +1,7 @@
 """Build the Modrinth archive and static page from a pinned manifest."""
 import hashlib, html, json, re, shutil, subprocess, sys, zipfile
 from pathlib import Path
-from agent import default_options
+from agent import default_options, iris_options
 from urllib.parse import unquote
 
 out = Path(sys.argv[1])
@@ -30,7 +30,7 @@ for f in pack['files']:
     project, version, filename = re.fullmatch(
         r'https://cdn\.modrinth\.com/data/(\w+)/versions/(\w+)/([^/?#]+)', url).groups()
     filename = unquote(filename)
-    kind = 'resourcepack' if filename.endswith('.zip') else 'mod'
+    kind = 'shaderpack' if f['path'].startswith('shaderpacks/') else 'resourcepack' if filename.endswith('.zip') else 'mod'
     assert re.fullmatch(r"[\w.+\[\] '&-]+\.(jar|zip)", filename)
     assert f['path'] == kind + 's/' + filename and f['path'].lower() not in paths
     if kind == 'resourcepack':
@@ -40,7 +40,8 @@ for f in pack['files']:
         assert re.fullmatch('[0-9a-f]{%d}' % size, f['hashes'][key])
     paths.add(f['path'].lower())
     name, info = html.escape(catalog[project]).split('|')
-    url = f'https://modrinth.com/{kind}/{project}'
+    section = 'shader' if kind == 'shaderpack' else kind
+    url = f'https://modrinth.com/{section}/{project}'
     label = '资源包' if kind == 'resourcepack' else categories[project]
     projects[project] = (name,url)
     key = keywords.get(project,'')
@@ -57,6 +58,8 @@ with zipfile.ZipFile(archive,'w') as z:
     if resources:
         options = default_options(resources)
         z.writestr(zipfile.ZipInfo('overrides/options.txt', (2026,12,21,20,43,14)), options, zipfile.ZIP_DEFLATED)
+    iris = iris_options(pack)
+    z.writestr(zipfile.ZipInfo('overrides/config/iris.properties'), iris, zipfile.ZIP_DEFLATED)
 with zipfile.ZipFile(archive) as z:
     assert not z.testzip() and json.loads(z.read('modrinth.index.json')) == pack
 digest = hashlib.sha256(archive.read_bytes()).hexdigest()
@@ -66,7 +69,7 @@ assert len(bindings)==len(set(row[2] for row in bindings))
 revision = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
 assert re.fullmatch('[a-f0-9]{40}',revision)
 hashes = {f:hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in ('agent.py','pack.json','keys.json')}
-editor = dict(keys=bindings,pack=pack,options=options,revision=revision,hashes=hashes)
+editor = dict(keys=bindings,pack=pack,options=options,iris=iris,revision=revision,hashes=hashes)
 (site/"controls.json").write_text(json.dumps(editor,ensure_ascii=False,separators=(',',':')))
 scenes = []
 for block in Path('scenes.txt').read_text().strip().split('\n\n'):
@@ -81,7 +84,7 @@ for block in Path('scenes.txt').read_text().strip().split('\n\n'):
 assert len(scenes)==6 and all(len(scene["points"])==4 for scene in scenes)
 filters = ''.join(f'<option>{label}</option>' for label in ['资源包', *dict.fromkeys(categories.values())])
 page = Path('page.html').read_text()
-for key,val in {**pack['dependencies'],'count':len(rows),'jars':len(rows)-len(resources),'packs':len(resources),'mods':''.join(rows[i] for i in dict.fromkeys([*categories,*reversed(projects)]) if i in rows),
+for key,val in {**pack['dependencies'],'count':len(rows),'jars':sum(path.startswith('mods/') for path in paths),'packs':len(resources),'mods':''.join(rows[i] for i in dict.fromkeys([*categories,*reversed(projects)]) if i in rows),
                 'scenes':json.dumps(scenes,ensure_ascii=False).replace('<',r'\u003c'),'filters':filters,'previews':''.join(reversed(previews)),
                 'mb':round(sum(f['fileSize'] for f in pack['files'])/1e6),
                 'version':pack['versionId'],'size':round(archive.stat().st_size/1024,1)}.items():

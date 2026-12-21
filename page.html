@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vanilla survival · Minecraft @minecraft@ Fabric 整合包 | kihara 生存工坊</title>
-<meta name="description" content="@jars@ 个模组和 @packs@ 个资源包，含地图、建筑投影、红显和生物动画。下载 Fabric Survival，和朋友一起玩 Minecraft Java @minecraft@。">
+<meta name="description" content="@jars@ 个模组和 @packs@ 个资源包，默认开启 Complementary Reimagined 光影。下载 Fabric Survival，和朋友一起玩 Minecraft Java @minecraft@。">
 <meta property="og:title" content="Vanilla survival · kihara 生存工坊 · Minecraft @minecraft@ 整合包">
-<meta property="og:description" content="@jars@ 个模组，@packs@ 个资源包，其中 3 个默认启用。查看材质对比、下载和安装指南。">
+<meta property="og:description" content="@jars@ 个模组，@packs@ 个资源包，其中 3 个默认启用，附带 Complementary Reimagined 光影。查看材质对比、下载和安装指南。">
 <meta property="og:image" content="https://kihara-ri.github.io/Fabric-Survival/share-cover.png?v=3">
 <meta property="og:url" content="https://kihara-ri.github.io/Fabric-Survival/">
 <meta property="og:type" content="website">
@@ -154,7 +154,7 @@ header p a{text-decoration:underline;text-decoration-color:#ffdf93}
 <div class="hero"><canvas width="480" height="160" aria-hidden="true"></canvas><div class="wrap intro">
 <a class="release" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">Fabric 整合包 @version@ · 查看更新 ↗</a>
 <h1 aria-label="Vanilla survival"><canvas width="81" height="9" aria-hidden="true">Vanilla survival</canvas></h1>
-<p>Minecraft Java 版 @minecraft@ · @jars@ 模组 + <a href="#packs">@packs@ 材质包</a></p>
+<p>Minecraft Java 版 @minecraft@ · @jars@ 模组 + <a href="#packs">@packs@ 材质包</a> + 1 光影包</p>
 
 <div class="actions"><a class="download" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/download/v@version@/Fabric-Survival.mrpack">↓ 下载整合包</a><a href="#install">如何安装？</a></div>
 <small>.mrpack · 联网下载约 @mb@ MB</small></div></div></header>
@@ -199,13 +199,13 @@ header p a{text-decoration:underline;text-decoration-color:#ffdf93}
 <p class="agentHint">粘贴给能操作电脑的 Agent，安装到新实例。账号登录由你完成。</p>
 <h3>手动导入</h3>
 <div class="steps"><span>① 打开 <a href="https://prismlauncher.org/download/">Prism Launcher ↗</a></span><span>② 添加实例 → 导入</span><span>③ 选择 .mrpack，无需解压</span></div>
-<p class="note">Java 25 · Fabric @fabric-loader@ · 光影包另下　<button data-open="tips">PCL2 与兼容说明 ↗</button></p></section>
+<p class="note">Java 25 · Fabric @fabric-loader@ · 默认开启 <a href="https://modrinth.com/shader/complementary-reimagined/version/fokAwHpM">Complementary Reimagined r5.10.1</a>　<button data-open="tips">PCL2 与兼容说明 ↗</button></p></section>
 <dialog id="tips" aria-labelledby="notesTitle"><div class="row"><h2 id="notesTitle">安装与兼容说明</h2><button aria-label="关闭">×</button></div>
 <p>Windows 上可将 .mrpack 拖进新版 PCL2，无需解压。此方式尚未实测。</p>
 <p>先备份旧存档，在新实例中用副本测试。也可用 <a href="https://modrinth.com/app">Modrinth App</a> 导入。</p>
 <p>默认启用红显、生物动画和连接玻璃。要使用其他材质，打开「选项 → 资源包」，将需要的包移到右侧，低火和唱片封面放在红显上方。<a href="#packs">查看材质 ↑</a></p>
-<p>已含 Iris，光影包请自行下载。联机前请确认服务器允许自动放置等辅助功能。</p>
-<p>已在 Mac 上测试启动，尚未验证单人存档或联机。<a href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">测试记录 ↗</a></p></dialog>
+<p>已含 Iris。游戏内默认按 K 开关光影，按 I 选择光影包。帧率偏低时可先关闭光影。联机前请确认服务器允许自动放置等辅助功能。</p>
+<p>已在 Mac 上加载光影并进入单人测试世界，未测试联机。<a href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">测试记录 ↗</a></p></dialog>
 <section id="share"><a href="share.png"><img src="share.png" alt="打开分享页二维码原图"></a><div><h2>和朋友一起玩</h2><button id="copy">复制分享链接</button> <button id="native">系统分享</button></div></section>
 <dialog id="keys" aria-labelledby="keyTitle">
 <div class="row"><h2 id="keyTitle">快捷键与冲突</h2><button aria-label="关闭">×</button></div>
@@ -232,7 +232,7 @@ header p a{text-decoration:underline;text-decoration-color:#ffdf93}
 </dialog>
 </main><footer class="wrap"><span>玩家自制整合包，与 Mojang 和 Microsoft 无隶属关系。</span><a href="https://github.com/Kihara-Ri/Fabric-Survival">GitHub 项目</a></footer>
 <script src="forest.js"></script><script src="gallery.js?v=3"></script>
-<script type="application/json" id="data">@scenes@</script><script src="scenes.js"></script><script src="controls.js" defer></script><script>
+<script type="application/json" id="data">@scenes@</script><script src="scenes.js"></script><script src="controls.js?v=@version@" defer></script><script>
 const list=document.querySelector('ul'), field=document.querySelector('input'), btn=document.querySelector('#copy')
 const group=document.querySelector('select')
 const statusLine=document.querySelector('#status')

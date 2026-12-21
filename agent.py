@@ -24,6 +24,12 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def iris_options(pack):
+    shaders = [f['path'].split('/')[1] for f in pack['files'] if f['path'].startswith('shaderpacks/')]
+    require(len(shaders) == 1 and re.fullmatch(r'[a-zA-Z0-9_.-]+[.]zip', shaders[0]), 'Expected one shader pack')
+    return 'enableShaders=true\nshaderPack=' + shaders[0] + '\n'
+
+
 def default_options(resources):
     enabled = ['file/XK redstone display 26.3.0.zip', 'file/FreshAnimations_v1.11.2_26.1+.zip', 'file/Clear Glass.zip']
     require(set(enabled) <= set(resources), 'Missing default resource pack')
@@ -47,7 +53,7 @@ def prepare(plan_path):
     seen = set()
     for f in pack['files']:
         path = f['path']
-        require(re.fullmatch(r"(mods/[-\w.+\[\] '&]+\.jar|resourcepacks/[-\w.+\[\] '&]+\.zip)", path)
+        require(re.fullmatch(r"(mods/[-\w.+\[\] '&]+\.jar|(?:resourcepacks|shaderpacks)/[-\w.+\[\] '&]+\.zip)", path)
                 and path.lower() not in seen, 'Invalid or duplicate file')
         seen.add(path.lower())
         require(f['downloads'][0].startswith('https://cdn.modrinth.com/data/'), 'Unexpected source')
@@ -73,7 +79,7 @@ def prepare(plan_path):
                 for part in path.split('.'):
                     obj = obj.setdefault(part, {})
                 obj['keys'] = value
-    files = {'options.txt': opts}
+    files = {'options.txt': opts, 'config/iris.properties': iris_options(pack)}
     files.update({p: json.dumps(v, indent=2) for p, v in configs.items()})
     return pack, files, plan['checksum'][:10]
 
@@ -91,7 +97,7 @@ def verify(root, pack, files):
             bad.append(name)
             continue
         actual = path.read_text(encoding='utf-8-sig')
-        if name == 'options.txt':
+        if name in ('options.txt', 'config/iris.properties'):
             if not set(text.splitlines()).issubset(actual.splitlines()):
                 bad.append(name)
         elif json.loads(text) != json.loads(actual):
