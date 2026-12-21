@@ -60,3 +60,4 @@ LN9BxssP SuperMartijn642’s Config Lib|为工具耐久提示提供设置界面
 zROZDtXv Music Discs With Covers|用专辑封面区分唱片
 dMP1Fvla Low Fire|低火，减少着火时的火焰遮挡
 WSIGi3v5 Smaller Totem & Shield|缩小并下移盾牌和不死图腾
+eXts2L7r Text Placeholder API|为模组提供动态文本和占位符支持

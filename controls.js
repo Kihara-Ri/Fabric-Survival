@@ -274,7 +274,7 @@
   const h=data.hashes,pack=data.pack,dep=pack.dependencies
   const plan={version:pack.versionId,pack:h['pack.json'],keys:h['keys.json'],changes,checksum}
   const mods=pack.files.filter(f=>f.path.startsWith('mods/')).length
-  return `请直接在这台电脑安装 Fabric Survival ${pack.versionId}，Minecraft Java ${dep.minecraft}、Fabric Loader ${dep['fabric-loader']}、Java 25，含 ${mods} 个模组、${pack.files.length-mods} 个按顺序启用的资源包和我的 ${changes.length} 项改键。执行到启动器可直接游玩，保留我的键位选择。
+  return `请直接在这台电脑安装 Fabric Survival ${pack.versionId}，Minecraft Java ${dep.minecraft}、Fabric Loader ${dep['fabric-loader']}、Java 25，含 ${mods} 个模组、${pack.files.length-mods} 个资源包（默认启用 3 个）和我的 ${changes.length} 项改键。执行到启动器可直接游玩，保留我的键位选择。
 
 1. 检测系统和我在用的启动器。只新建独立实例，不动原实例、存档和其他设置。不读取账号令牌，不上传本地数据。登录和系统授权由我完成。
 2. 在独立临时目录从以下固定地址分别下载 agent.py、pack.json、keys.json，不使用 latest。
@@ -337,8 +337,7 @@ ${JSON.stringify(plan)}`
  $('exportPack').onclick=()=>{
   const files={'modrinth.index.json':JSON.stringify(data.pack,null,2)}
   const configs={}
-  // 26.3 data version prevents the legacy numeric key converter from running.
-  let options=data.options+'version:5023\n'
+  let options=data.options
   for(const r of rows.filter(changed)){
    if(r.vanilla){options+=r.id+':'+storageKey(r)+'\n';continue}
    const file=r.ipn?'inventoryprofilesnext/inventoryprofiles.json':r.id.split('/')[0]

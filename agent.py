@@ -24,13 +24,19 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def default_options(resources):
+    enabled = ['file/XK redstone display 26.3.0.zip', 'file/FreshAnimations_v1.11.2_26.1+.zip', 'file/Clear Glass.zip']
+    require(set(enabled) <= set(resources), 'Missing default resource pack')
+    return 'version:5136\nresourcePacks:' + json.dumps(['vanilla', *enabled], separators=(',', ':')) + '\nincompatibleResourcePacks:[]\n'
+
+
 def prepare(plan_path):
     plan = json.loads(plan_path.read_text(encoding='utf-8-sig'))
     raw = (HERE / 'pack.json').read_bytes()
     key_data = (HERE / 'keys.json').read_bytes()
     require(sha(raw) == plan['pack'] and sha(key_data) == plan['keys'], 'Wrong manifest or key table')
     pack, keys = json.loads(raw), json.loads(key_data)
-    require(pack['versionId'] == plan['version'] and pack['dependencies']['minecraft'] == '26.3',
+    require(pack['versionId'] == plan['version'] and pack['dependencies']['minecraft'] == '26.4',
             'Unsupported pack or Minecraft version')
     require(re.fullmatch(r'[0-9.]+-[0-9]+', pack['versionId']), 'Invalid version')
     changes = plan['changes']
@@ -47,7 +53,7 @@ def prepare(plan_path):
         require(f['downloads'][0].startswith('https://cdn.modrinth.com/data/'), 'Unexpected source')
         if path.startswith('resourcepacks/'):
             resources.append('file/' + path.split('/')[1])
-    opts = 'resourcePacks:' + json.dumps(['vanilla', *resources], separators=(',', ':')) + '\nversion:5023\n'
+    opts = default_options(resources)
     configs, used = {}, set()
     for index, value in changes:
         require(type(index) is int and 0 <= index < len(keys) and index not in used, 'Invalid key index')

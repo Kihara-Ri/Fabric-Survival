@@ -3,7 +3,7 @@
 <title>Vanilla survival · Minecraft @minecraft@ Fabric 整合包 | kihara 生存工坊</title>
 <meta name="description" content="@jars@ 个模组和 @packs@ 个资源包，含地图、建筑投影、红显和生物动画。下载 Fabric Survival，和朋友一起玩 Minecraft Java @minecraft@。">
 <meta property="og:title" content="Vanilla survival · kihara 生存工坊 · Minecraft @minecraft@ 整合包">
-<meta property="og:description" content="@jars@ 个模组，@packs@ 个默认启用的资源包。查看材质对比、下载和安装指南。">
+<meta property="og:description" content="@jars@ 个模组，@packs@ 个资源包，其中 3 个默认启用。查看材质对比、下载和安装指南。">
 <meta property="og:image" content="https://kihara-ri.github.io/Fabric-Survival/share-cover.png?v=3">
 <meta property="og:url" content="https://kihara-ri.github.io/Fabric-Survival/">
 <meta property="og:type" content="website">
@@ -156,7 +156,7 @@ header p a{text-decoration:underline;text-decoration-color:#ffdf93}
 <h1 aria-label="Vanilla survival"><canvas width="81" height="9" aria-hidden="true">Vanilla survival</canvas></h1>
 <p>Minecraft Java 版 @minecraft@ · @jars@ 模组 + <a href="#packs">@packs@ 材质包</a></p>
 
-<div class="actions"><a class="download" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest/download/Fabric-Survival.mrpack">↓ 下载整合包</a><a href="#install">如何安装？</a></div>
+<div class="actions"><a class="download" href="https://github.com/Kihara-Ri/Fabric-Survival/releases/download/v@version@/Fabric-Survival.mrpack">↓ 下载整合包</a><a href="#install">如何安装？</a></div>
 <small>.mrpack · 联网下载约 @mb@ MB</small></div></div></header>
 <main class="wrap">
 <section id="mods">
@@ -171,8 +171,8 @@ header p a{text-decoration:underline;text-decoration-color:#ffdf93}
 </div>
 </section>
 <section id="packs" aria-labelledby="packTitle">
-<div class="row"><h2 id="packTitle">材质包图鉴</h2><strong>@packs@ 个默认启用</strong></div>
-<p class="note">左为原版，右为启用后示意 · 按优先级从高到低排列</p>
+<div class="row"><h2 id="packTitle">材质包图鉴</h2><strong>默认启用 3 个，共 @packs@ 个</strong></div>
+<p class="note">左为原版，右为启用后示意 · 可在游戏的「选项 → 资源包」中切换</p>
 <div class="packs">@previews@</div>
 <aside id="rainbow">
 <svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges">
@@ -184,7 +184,7 @@ header p a{text-decoration:underline;text-decoration-color:#ffdf93}
 <h3>彩虹像素 <a href="https://afdian.com/a/Nan2uu">作者 南烛 Nan2uu ↗</a></h3>
 <p>可选 · <a href="https://afdian.com/p/906bed46040c11f09af65254001e7c00">单独下载 v3.6.4 ↗</a> 登录爱发电后选 RainbowPixel。</p>
 <p>选项 → 资源包 → 打开资源包文件夹，放入 ZIP 后启用，移到这 @packs@ 个包下方，点击「完成」。</p>
-<p>Java 26.3 单人实测可用。部分植物粒子和旧家具模型有缺图警告。</p>
+<p>此可选资源包尚未在 Java 26.4 中验证。</p>
 </aside>
 </section>
 
@@ -198,14 +198,14 @@ header p a{text-decoration:underline;text-decoration-color:#ffdf93}
 </div>
 <p class="agentHint">粘贴给能操作电脑的 Agent，安装到新实例。账号登录由你完成。</p>
 <h3>手动导入</h3>
-<div class="steps"><span>① 打开 <a href="https://prismlauncher.org/download/">Prism Launcher ↗</a></span><span>② 添加实例 → 导入</span><span>③ 选择下载的 .mrpack</span></div>
+<div class="steps"><span>① 打开 <a href="https://prismlauncher.org/download/">Prism Launcher ↗</a></span><span>② 添加实例 → 导入</span><span>③ 选择 .mrpack，无需解压</span></div>
 <p class="note">Java 25 · Fabric @fabric-loader@ · 光影包另下　<button data-open="tips">PCL2 与兼容说明 ↗</button></p></section>
 <dialog id="tips" aria-labelledby="notesTitle"><div class="row"><h2 id="notesTitle">安装与兼容说明</h2><button aria-label="关闭">×</button></div>
 <p>Windows 上可将 .mrpack 拖进新版 PCL2，无需解压。此方式尚未实测。</p>
 <p>先备份旧存档，在新实例中用副本测试。也可用 <a href="https://modrinth.com/app">Modrinth App</a> 导入。</p>
-<p>材质没生效？打开「选项 → 资源包」，把低火和唱片封面放在红显上方。<a href="#packs">查看顺序 ↑</a></p>
-<p>已含 Iris，光影包请自行下载。联机前请确认服务器允许自动放置、破基岩等辅助功能。</p>
-<p>Mac 单人世界已测试。红显有模型和粒子贴图警告，连接玻璃使 mipmap 层级从 4 降至 3。<a href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">测试记录 ↗</a></p></dialog>
+<p>默认启用红显、生物动画和连接玻璃。要使用其他材质，打开「选项 → 资源包」，将需要的包移到右侧，低火和唱片封面放在红显上方。<a href="#packs">查看材质 ↑</a></p>
+<p>已含 Iris，光影包请自行下载。联机前请确认服务器允许自动放置等辅助功能。</p>
+<p>已在 Mac 上测试启动，尚未验证单人存档或联机。<a href="https://github.com/Kihara-Ri/Fabric-Survival/releases/latest">测试记录 ↗</a></p></dialog>
 <section id="share"><a href="share.png"><img src="share.png" alt="打开分享页二维码原图"></a><div><h2>和朋友一起玩</h2><button id="copy">复制分享链接</button> <button id="native">系统分享</button></div></section>
 <dialog id="keys" aria-labelledby="keyTitle">
 <div class="row"><h2 id="keyTitle">快捷键与冲突</h2><button aria-label="关闭">×</button></div>

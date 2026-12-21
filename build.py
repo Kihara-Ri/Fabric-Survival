@@ -1,6 +1,7 @@
 """Build the Modrinth archive and static page from a pinned manifest."""
 import hashlib, html, json, re, shutil, subprocess, sys, zipfile
 from pathlib import Path
+from agent import default_options
 from urllib.parse import unquote
 
 out = Path(sys.argv[1])
@@ -45,16 +46,17 @@ for f in pack['files']:
     key = keywords.get(project,'')
     rows[project] = f'<li data-keywords="{key}" data-group="{label}"><a href="{url}/version/{version}">{name}</a><span>{info}</span></li>'
     if kind == 'resourcepack':
-        previews.append(f'<a class="pack" data-caption="{captions[project]}" href="{url}"><svg aria-hidden="true"><use href="icons.svg#{project}"/></svg><div><b>{name}</b><br>{info}</div><canvas width="162" height="50" data-id="{project}" aria-hidden="true"></canvas></a>')
+        state = '默认启用' if project in ('4ueVo9s5','50dA9Sha','8xarMRgl') else '手动启用'
+        previews.append(f'<a class="pack" data-caption="{captions[project]}" href="{url}"><svg aria-hidden="true"><use href="icons.svg#{project}"/></svg><div><b>{name}</b><br>{state} · {info}</div><canvas width="162" height="50" data-id="{project}" aria-hidden="true"></canvas></a>')
 assert rows and pack['formatVersion']==1 and pack['game']=='minecraft'
 assert re.fullmatch(r'[0-9]+(?:[.][0-9]+)+-[0-9]+',pack['versionId'])
 assert all(re.fullmatch(r'[0-9.]+',v) for v in pack['dependencies'].values())
 archive = out / 'Fabric-Survival.mrpack'
 with zipfile.ZipFile(archive,'w') as z:
-    z.writestr(zipfile.ZipInfo('modrinth.index.json'), json.dumps(pack,indent=2), zipfile.ZIP_DEFLATED)
+    z.writestr(zipfile.ZipInfo('modrinth.index.json', (2026,12,21,20,43,14)), json.dumps(pack,indent=2), zipfile.ZIP_DEFLATED)
     if resources:
-        options = 'resourcePacks:' + json.dumps(['vanilla',*resources],separators=(',',':')) + '\n'
-        z.writestr(zipfile.ZipInfo('overrides/options.txt'), options)
+        options = default_options(resources)
+        z.writestr(zipfile.ZipInfo('overrides/options.txt', (2026,12,21,20,43,14)), options, zipfile.ZIP_DEFLATED)
 with zipfile.ZipFile(archive) as z:
     assert not z.testzip() and json.loads(z.read('modrinth.index.json')) == pack
 digest = hashlib.sha256(archive.read_bytes()).hexdigest()

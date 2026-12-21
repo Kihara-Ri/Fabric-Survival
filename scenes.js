@@ -113,7 +113,7 @@ function wire(on){
   for(let i=0;i<116;i+=5)box(130,i,2,3,'#83ffff')
   for(let i=0;i<200;i+=5)box(i,75,3,2,'#83ffff')
   frame(62,6,74,14);label(67,16,'REDSTONE DUST')
-  if(pick===3)box(140,80,20,20,ink)
+  if(pick===3){frame(140,80,20,20,'#ed6252');box(143,83,14,14,'#703838');label(147,94,'!',white)}
  }
 }
 function cave(on){

@@ -6,9 +6,9 @@
 
 ## 维护
 
-- pack.json 是锁定版本的 Modrinth 清单。只提交公开下载链接和校验信息，默认资源包选择由构建脚本生成，不上传 JAR、账号、配置或存档。
+- pack.json 是锁定版本的 Modrinth 清单。只提交公开下载链接和校验信息，默认资源包选择由 agent.py 的 default_options 统一生成，发布时同步核对游戏数据版本和页面标注，不上传 JAR、账号、配置或存档。
 - 更新时从新包提取 modrinth.index.json 替换 pack.json，检查依赖、文件校验和实际运行。新模组在 catalog.txt 登记 Modrinth 项目 ID、名称和中文用途。AutoFish 已预留条目，不在首版包中。
-- 提升 versionId，例如 26.3-3，并更新 notes.md。跨游戏版本时检查页面上的 Java 要求和说明。
+- 提升 versionId，例如 26.4-1，并更新 notes.md。跨游戏版本时检查页面上的 Java 要求和说明。
 - 本地用 python3 build.py 后接输出目录构建。推送 main 会自动构建、发布新版本并部署 Pages。验证新下载后撤下旧版 Release。修改网页时无需升版。
 - 分享二维码指向固定网页。迁移仓库时同步调整网页地址、下载地址和二维码。
 
